@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+/* ── deepnar workstation · semantic tokens ───────────────────────── */
+:root {
+  --bg0: #f4f2ec;
+  --bg1: #eceae2;
+  --bg2: #e3e1d6;
+  --surface: #e9e7df;
+  --raised: #dedcd2;
+  --raised2: #d4d2c6;
+  --border: #cfccc0;
+  --border-active: #4c58b8;
+  --fg: #23242c;
+  --fg-dim: #33343e;
+  --muted: #62657a;
+  --muted2: #4e5165;
+  --accent: #4653b0;
+  --accent-soft: #4e57b8;
+  --accent-deep: #3d47a1;
+  --icy: #0369a1;
+  --icy-dim: #0284c7;
+  --warm: #9c4415;
+  --warm-deep: #93400f;
+  --ok: #1e7a34;
+  --err: #b42348;
+  --pet: #4653b0;
+  --sel-bg: #d3d8f5;
+  --wall-a: #e6e8f2;
+  --wall-b: #f4f2ec;
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+/* mobile browsers with persistent chrome (opera, etc.): 100% tracks the
+   layout viewport, which can be taller than the visible area — the bottom
+   then hides behind the nav bar, unreachable. svh sizes to what's actually
+   visible. desktop (no bars): svh == vh, zero change. */
+@supports (height: 100svh) {
+  html {
+    height: 100svh;
+  }
+}
+
+body {
+  background: var(--bg0);
+  color: var(--fg);
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.font-body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* procedural calm-space backdrop: visible on home / overview */
+.wallpaper {
+  background: linear-gradient(var(--wall-b), var(--wall-a) 55%, var(--wall-b));
+}
+
+/* panes */
+.pane {
+  background: color-mix(in srgb, var(--bg1) 88%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.pane-active {
+  border-color: color-mix(in srgb, var(--border-active) 65%, var(--border));
+}
+.tab-active {
+  background: var(--raised);
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--border-active) 55%, var(--border));
+}
+
+/* thin TUI scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* focus */
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+/* terminal */
+.term-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--accent);
+  vertical-align: -3px;
+  animation: blink 1.06s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* pet */
+@keyframes pet-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes pet-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -14px) scale(1.1);
+  }
+}
+.pet-bob {
+  animation: pet-bob 2.6s ease-in-out infinite;
+}
+.pet-zzz span {
+  display: inline-block;
+  animation: pet-zzz 2.4s ease-out infinite;
+}
+.pet-zzz span:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.pet-zzz span:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+/* motion */
+.anim-pane {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, border-color 180ms ease;
+}
+.anim-enter {
+  transform: scale(0.985);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .term-cursor {
+    animation: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent);
+  color: #0b0c11;
+  padding: 8px 14px;
+  border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* ── V2 tokens ── */
+:root {
+  --bg: #f4f2ec;
+  --term-bg: #eceae0;
+  --app-border: #b9bde0;
+}
+
+/* ── V2 motion ── */
+.app-open {
+  animation: app-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 42%;
+}
+@keyframes app-in {
+  from { transform: scale(0.93); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.overview-tile {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+.overview-tile:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+.toast-in {
+  animation: toast-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes toast-in {
+  from { transform: translateX(12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.enter-btn {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease;
+}
+.enter-btn:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.launcher > span:first-child {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+.launcher:hover > span:first-child {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+.pet-jump {
+  animation: pet-jump 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── V3.5 motion primitives: fast 120 · normal 180-240 · panel 260-340 · scene 500-750 ── */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes grow-y {
+  from { opacity: 0; transform: scaleY(0.55); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes block-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); letter-spacing: 0.5em; }
+  to { opacity: 1; transform: none; }
+}
+.tree-kids { transform-origin: top center; animation: grow-y 160ms ease; }
+.logo-block { animation: block-in 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.row-in { animation: rise-in 180ms ease backwards; }
+html[data-motion="off"] .tree-kids,
+html[data-motion="off"] .logo-block,
+html[data-motion="off"] .row-in,
+html[data-motion="off"] .app-open {
+  animation: none;
+}
+@keyframes pet-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-9px) scale(0.94, 1.08); }
+  70% { transform: translateY(0) scale(1.06, 0.92); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.constellation-twinkle {
+  animation: constellation-twinkle 3.2s ease-in-out infinite;
+}
+@keyframes constellation-twinkle {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.45; }
+}
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ── coarse pointers: 44px effective targets via invisible padding.
+   Visual size unchanged; desktop (fine pointer) untouched. ── */
+@media (pointer: coarse) {
+  .coarse-inline { display: inline !important; }
+  .coarse-hidden { display: none !important; }
+  [aria-label="system bar"] button,
+  [aria-label="buffer tabs"] > button,
+  [aria-label="file navigation"] button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  [aria-label="desktop workspaces"] button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  [role="tablist"][aria-label="buffers"] [role="tab"] {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  [aria-label="signal knowledge graph"] button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 639px) {
+  /* oss browser: stack repo list / lanes / detail vertically */
+  .oss-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: max-content;
+    overflow-y: auto;
+  }
+  .oss-grid > div { border-right: none !important; border-bottom: 1px solid var(--border); overflow: visible !important; }
+  /* touch-sized rows in file lists */
+  [role="tree"] [role="treeitem"] > div:first-child { min-height: 36px; }
+  /* safe areas: sheets, drawers, status/tab bars clear notches + home bars */
+  [role="dialog"][aria-label="files"],
+  [role="dialog"][aria-label="utility dock"] {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* buffer tabs scroll instead of squeezing */
+  [aria-label="buffer tabs"] { overflow-x: auto; scrollbar-width: none; }
+  [aria-label="buffer tabs"]::-webkit-scrollbar { display: none; }
+  /* phone home must fit the visible viewport: right-scroll is impossible,
+     and the stack compacts so short screens (opera bars, small phones)
+     scroll little or not at all. desktop untouched (this block <640px). */
+  #main { overflow-x: clip; }
+  .home-root { padding-top: 6px !important; padding-bottom: 6px !important; }
+  .home-root .home-logo { max-width: 170px !important; }
+  /* logo card shrinks with the logo on phones — otherwise the 440px card
+     overflows the viewport around a 170px image */
+  .home-root .home-logo-card { max-width: 214px !important; padding: 10px 12px 8px !important; }
+  /* one centered column on phones: card, menu, lists share the same
+     center instead of full-bleed left-anchored rows under a centered card */
+  .home-root .home-col { width: 100% !important; max-width: 340px !important; margin-inline: auto !important; }
+  .home-root .grid.gap-4 { gap: 6px !important; }
+  .home-root .mb-3 { margin-bottom: 6px !important; }
+  .home-root .mt-3, .home-root .mt-2 { margin-top: 4px !important; }
+  .home-root [aria-label="quick actions"] { columns: 2; column-gap: 8px; }
+  .home-root [aria-label="quick actions"] button { padding-top: 1px !important; padding-bottom: 1px !important; font-size: 12.5px; break-inside: avoid; }
+  .home-root .recent-list > button:nth-of-type(n+4) { display: none !important; }
+  .home-root .cal-cell { width: 4px !important; height: 4px !important; }
+  .home-root .pb-1 .flex { gap: 1px !important; }
+  .home-root .ach-strip { overflow-x: auto !important; justify-content: safe center !important; row-gap: 6px !important; column-gap: 4px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .home-root .ach-item { width: 44px !important; }
+  .home-root .ach-item img { width: 24px !important; height: 24px !important; }
+  .home-root .ach-item > div { font-size: 9px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; max-width: 100% !important; }
+  /* hover readout + yearly total need hover; on touch the graph speaks for
+     itself — hiding buys 20px toward the no-scroll budget */
+  .home-root .cal-count { display: none !important; }
+  /* first-visit hint stays one tight line on phones */
+  .home-root .home-hint { margin-top: -2px !important; margin-bottom: 3px !important; line-height: 1.25 !important; white-space: nowrap !important; }
+}
+/* short PHONE viewports keep the hard-won no-scroll home: the first-visit
+   hint yields, everything else stays put. desktop keeps the hint at any
+   height — it scrolls there anyway. */
+@media (max-height: 740px) and (max-width: 639px) {
+  .home-root .home-hint { display: none !important; }
+}
+/* first-visit hint gleam: a soft indigo wash sweeps left to right, then
+   rests. transform-only (compositor-driven, linear — no easing stalls,
+   no half-parked frames), off under reduced motion. */
+.home-hint { position: relative; overflow: hidden; padding: 0 10px; margin: 0 -10px; }
+.home-hint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(78, 87, 184, 0) 43%, rgba(139, 147, 232, 0.65) 50%, rgba(78, 87, 184, 0) 57%, transparent 70%);
+  /* feather the wash layer's own left/right edges so the slanted band
+     can never end in a hard vertical cut at the line's ends */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 4%, black 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 4%, black 96%, transparent 100%);
+  transform: translateX(-130%);
+  animation: hint-sweep 4.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes hint-sweep {
+  0% { transform: translateX(-130%); }
+  50%, 100% { transform: translateX(130%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hint::after { animation: none; display: none; }
+}
