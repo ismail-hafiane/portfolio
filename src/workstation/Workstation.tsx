@@ -270,7 +270,7 @@ function Browser() {
 
   return (
     <div className="h-full flex flex-col min-h-0">
-      <Group orientation="horizontal" className="flex-1 min-h-0" onLayoutChange={(l) => { try { localStorage.setItem("deepnar-browser-split", JSON.stringify(l)); } catch { /* noop */ } }}>
+      <Group orientation="horizontal" className="flex-1 min-h-0" onLayoutChange={(l) => { try { localStorage.setItem("ismail-browser-split", JSON.stringify(l)); } catch { /* noop */ } }}>
         <Panel id="listing" defaultSize="55" minSize="30">
           <div
             ref={listRef} tabIndex={0} role="listbox" aria-label={`directory ${shortPath(cwd)}`}
@@ -567,7 +567,7 @@ export function Workstation() {
   }, []);
   const layout = (() => {
     try {
-      const raw = localStorage.getItem("deepnar-ws-layout");
+      const raw = localStorage.getItem("ismail-ws-layout");
       return raw ? (JSON.parse(raw) as Record<string, number>) : null;
     } catch {
       return null;
@@ -598,7 +598,7 @@ export function Workstation() {
         <Group
           orientation="horizontal"
           defaultLayout={layout ?? undefined}
-          onLayoutChange={(l) => { try { localStorage.setItem("deepnar-ws-layout", JSON.stringify(l)); } catch { /* noop */ } }}
+          onLayoutChange={(l) => { try { localStorage.setItem("ismail-ws-layout", JSON.stringify(l)); } catch { /* noop */ } }}
         >
           <Panel id="explorer" panelRef={explorerPanel} defaultSize="19" minSize="12" maxSize="32" collapsible collapsedSize="0">
             <div className="h-full border-r overflow-hidden" style={{ borderColor: "var(--border)" }}>

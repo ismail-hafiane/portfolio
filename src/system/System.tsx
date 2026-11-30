@@ -72,7 +72,7 @@ function GreeterCard({ time, setPhase, setDesktopWs }: {
     if (connecting) return;
     sound.enter();
     try {
-      localStorage.setItem("deepnar-seen", "1");
+      localStorage.setItem("ismail-seen", "1");
     } catch {
       /* private mode */
     }
@@ -279,7 +279,7 @@ export function SystemRoot() {
 /* entry hint: points at the ? icon, teaches the keys, until dismissed */
 // sequencing: Pry's arrival bubble runs 0 → 6.5s after pry-awake, so this
 // waits ~7.5s for a quiet gap — the two onboarding callouts never compete.
-// explicit dismiss (or opening Help from here) persists `deepnar-keyhint`
+// explicit dismiss (or opening Help from here) persists `ismail-keyhint`
 // so repeat visitors aren't tutored forever. the ? control itself stays.
 function LoginHint() {
   const { phase, toggle } = useShell();
@@ -288,7 +288,7 @@ function LoginHint() {
   useEffect(() => {
     if (phase !== "app") return;
     try {
-      if (localStorage.getItem("deepnar-keyhint")) { setGone(true); return; }
+      if (localStorage.getItem("ismail-keyhint")) { setGone(true); return; }
     } catch { /* private mode: show once per load */ }
     const show = () => {
       const t = setTimeout(() => {
@@ -309,7 +309,7 @@ function LoginHint() {
     };
   }, [phase]);
   if (phase !== "app" || !ready || gone) return null;
-  const persist = () => { try { localStorage.setItem("deepnar-keyhint", "1"); } catch { /* noop */ } };
+  const persist = () => { try { localStorage.setItem("ismail-keyhint", "1"); } catch { /* noop */ } };
   const dismiss = () => { persist(); setGone(true); };
   const rows: [string, string][] = [
     ["ctrl+k", "find anything"],

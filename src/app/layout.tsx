@@ -6,10 +6,10 @@ import "./cursors.css";
 
 const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono", weight: ["400", "500", "700"] });
 
-const SITE_URL = "https://github.com/ismail-hafiane/portfolio";
+const SITE_URL = "https://portfolio-ismail-8d99.vercel.app";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-ismail-8d99.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "ismail — Ismail Hafiane · NOC workstation",
   description:
     "Ismail Hafiane: NOC Analyst (N1) in Morocco. 24/7 monitoring and incident management across AWS, OCI and Outscale. Enter the guest workstation.",

@@ -8,7 +8,6 @@ import { useShell } from "@/lib/store";
 import { answer, type AgentAction } from "@/lib/assistant/engine";
 import { findNode, shortPath, HOME } from "@/vfs/vfs";
 import { sound } from "@/audio/engine";
-import { paper } from "@/content/research";
 
 interface Msg {
   role: "user" | "agent";
@@ -18,23 +17,22 @@ interface Msg {
   retrieval?: boolean;
 }
 
-const OPENERS = ["what is ICE?", "show me the paper", "what got merged upstream?"];
+const OPENERS = ["what is GoInfra?", "what is he learning?", "what skills are on record?"];
 
 const ENTITY_PATH: Record<string, string> = {
-  ice: `${HOME}/projects/ice/README.md`,
-  "presentation-forge": `${HOME}/projects/presentation-forge/README.md`,
-  "timetable-generator": `${HOME}/projects/timetable-generator/README.md`,
-  "prompt-routing-classifier": `${HOME}/projects/prompt-routing-classifier/README.md`,
-  nexus: `${HOME}/projects/collaborations/nexus/README.md`,
-  civicresolve: `${HOME}/projects/collaborations/civicresolve/README.md`,
-  rapidrail: `${HOME}/projects/collaborations/rapidrail/README.md`,
-  "iis-mini": `${HOME}/projects/collaborations/iis-mini/README.md`,
-  research: `${HOME}/research/lsrep-ice/README.md`,
-  paper: `${HOME}/research/lsrep-ice/README.md`,
+  goinfra: `${HOME}/projects/goinfra/README.md`,
+  sysadmin: `${HOME}/projects/sysadmin-infra-project/README.md`,
+  "sysadmin-infra-project": `${HOME}/projects/sysadmin-infra-project/README.md`,
+  workstation: `${HOME}/projects/ismail-workstation/README.md`,
+  "ismail-workstation": `${HOME}/projects/ismail-workstation/README.md`,
+  learning: `${HOME}/research/learning/README.md`,
+  homelab: `${HOME}/research/homelab/README.md`,
+  research: `${HOME}/research/learning/README.md`,
+  paper: `${HOME}/research/learning/README.md`,
   oss: `${HOME}/oss`,
   about: `${HOME}/about/README.md`,
   projects: `${HOME}/projects`,
-  practice: `${HOME}/projects/practice`,
+  notable: `${HOME}/about/notable.md`,
   resume: `${HOME}/about/resume.pdf`,
 };
 
@@ -52,14 +50,6 @@ export function runAgentAction(run: string, ask: (q: string) => void) {
   }
   if (r === "contact") {
     if (!s.contactOpen) s.toggle("contactOpen");
-    return;
-  }
-  if (r === "arxiv") {
-    try {
-      window.open(paper.url, "_blank", "noopener");
-    } catch {
-      /* noop */
-    }
     return;
   }
   const m = r.match(/^open\s+(.+)$/);

@@ -1,369 +1,15 @@
 {
-  "syncedAt": "2026-10-10",
-  "repoCount": 36,
-  "stars": [
-    {
-      "repo": "Deepnar/presentation-forge",
-      "stars": 16
-    },
-    {
-      "repo": "Deepnar/ice",
-      "stars": 3
-    },
-    {
-      "repo": "Deepnar/Deepnar",
-      "stars": 1
-    },
-    {
-      "repo": "Deepnar/graphiti",
-      "stars": 1
-    },
-    {
-      "repo": "Deepnar/CivicResolve",
-      "stars": 1
-    },
-    {
-      "repo": "Deepnar/hostel-room-allocation-system",
-      "stars": 1
-    },
-    {
-      "repo": "Deepnar/micrograd-from-scratch",
-      "stars": 1
-    },
-    {
-      "repo": "Deepnar/LoginDemo",
-      "stars": 1
-    }
-  ],
-  "mergedPRs": 12,
-  "openPRs": 4,
-  "merged": [
-    {
-      "title": "Transaction fraud head, TF-IDF message head, debiased URL head, transaction website flows, admin-swappable AI provider",
-      "repo": "Rishit1769/NEXUS-Fraud-Detection",
-      "url": "https://github.com/Rishit1769/NEXUS-Fraud-Detection/pull/1"
-    },
-    {
-      "title": "Add duplicate greeting to README",
-      "repo": "orien06/first-repo",
-      "url": "https://github.com/orien06/first-repo/pull/2"
-    },
-    {
-      "title": "Update README title formatting",
-      "repo": "Deepnar/ppo-clip-demo",
-      "url": "https://github.com/Deepnar/ppo-clip-demo/pull/4"
-    },
-    {
-      "title": "Update README.md",
-      "repo": "Deepnar/ppo-clip-demo",
-      "url": "https://github.com/Deepnar/ppo-clip-demo/pull/3"
-    },
-    {
-      "title": "Fix README title formatting",
-      "repo": "Deepnar/ppo-clip-demo",
-      "url": "https://github.com/Deepnar/ppo-clip-demo/pull/1"
-    },
-    {
-      "title": "FIX: Warn when bridged interpolation uses bad channels",
-      "repo": "mne-tools/mne-python",
-      "url": "https://github.com/mne-tools/mne-python/pull/14287"
-    },
-    {
-      "title": "MRG: Avoid pytest 10 warnings in sklearn estimator checks",
-      "repo": "mne-tools/mne-python",
-      "url": "https://github.com/mne-tools/mne-python/pull/14283"
-    },
-    {
-      "title": "[Bug] Default local Envoy logging to info",
-      "repo": "vllm-project/semantic-router",
-      "url": "https://github.com/vllm-project/semantic-router/pull/3288"
-    },
-    {
-      "title": "fix(gpt4all): discover existing model directory (#30)",
-      "repo": "OpenAgentHQ/modeldock",
-      "url": "https://github.com/OpenAgentHQ/modeldock/pull/222"
-    },
-    {
-      "title": "fix(jan): map runtime capabilities",
-      "repo": "OpenAgentHQ/modeldock",
-      "url": "https://github.com/OpenAgentHQ/modeldock/pull/221"
-    },
-    {
-      "title": "feat: AI Observation Engine — street-imagery verification, background worker, tests, docs",
-      "repo": "Newer1107/CivicResolve",
-      "url": "https://github.com/Newer1107/CivicResolve/pull/1"
-    },
-    {
-      "title": "Update index.htm - we should inclide phillippines as one of the country",
-      "repo": "Deepnar/first-github-demo",
-      "url": "https://github.com/Deepnar/first-github-demo/pull/1"
-    }
-  ],
-  "open": [
-    {
-      "title": "fix: support SentencePiece artifacts in hash_tokenizer_config",
-      "repo": "AOSSIE-Org/OpenVerifiableLLM",
-      "url": "https://github.com/AOSSIE-Org/OpenVerifiableLLM/pull/135"
-    },
-    {
-      "title": "fix gpt-5 context window (128000 -> 272000)",
-      "repo": "archi-physics/archi",
-      "url": "https://github.com/archi-physics/archi/pull/653"
-    },
-    {
-      "title": "fix: per-list E/I id namespaces in the resolution judge (#1728)",
-      "repo": "getzep/graphiti",
-      "url": "https://github.com/getzep/graphiti/pull/1772"
-    },
-    {
-      "title": "fix(ai): check-photo server-side imageData size cap (5MB)",
-      "repo": "Newer1107/CivicResolve",
-      "url": "https://github.com/Newer1107/CivicResolve/pull/2"
-    }
-  ],
+  "syncedAt": "2026-11-30",
+  "source": "public GitHub API: ismail-hafiane",
+  "repoCount": 4,
+  "stars": [],
+  "mergedPRs": 0,
+  "openPRs": 0,
+  "merged": [],
+  "open": [],
   "calendar": {
-    "total": 2529,
+    "total": 8,
     "weeks": [
-      [
-        {
-          "date": "2025-10-05",
-          "count": 0
-        },
-        {
-          "date": "2025-10-06",
-          "count": 0
-        },
-        {
-          "date": "2025-10-07",
-          "count": 0
-        },
-        {
-          "date": "2025-10-08",
-          "count": 0
-        },
-        {
-          "date": "2025-10-09",
-          "count": 0
-        },
-        {
-          "date": "2025-10-10",
-          "count": 0
-        },
-        {
-          "date": "2025-10-11",
-          "count": 0
-        }
-      ],
-      [
-        {
-          "date": "2025-10-12",
-          "count": 0
-        },
-        {
-          "date": "2025-10-13",
-          "count": 0
-        },
-        {
-          "date": "2025-10-14",
-          "count": 0
-        },
-        {
-          "date": "2025-10-15",
-          "count": 0
-        },
-        {
-          "date": "2025-10-16",
-          "count": 0
-        },
-        {
-          "date": "2025-10-17",
-          "count": 0
-        },
-        {
-          "date": "2025-10-18",
-          "count": 0
-        }
-      ],
-      [
-        {
-          "date": "2025-10-19",
-          "count": 0
-        },
-        {
-          "date": "2025-10-20",
-          "count": 0
-        },
-        {
-          "date": "2025-10-21",
-          "count": 0
-        },
-        {
-          "date": "2025-10-22",
-          "count": 0
-        },
-        {
-          "date": "2025-10-23",
-          "count": 0
-        },
-        {
-          "date": "2025-10-24",
-          "count": 0
-        },
-        {
-          "date": "2025-10-25",
-          "count": 9
-        }
-      ],
-      [
-        {
-          "date": "2025-10-26",
-          "count": 0
-        },
-        {
-          "date": "2025-10-27",
-          "count": 0
-        },
-        {
-          "date": "2025-10-28",
-          "count": 0
-        },
-        {
-          "date": "2025-10-29",
-          "count": 2
-        },
-        {
-          "date": "2025-10-30",
-          "count": 0
-        },
-        {
-          "date": "2025-10-31",
-          "count": 0
-        },
-        {
-          "date": "2025-11-01",
-          "count": 0
-        }
-      ],
-      [
-        {
-          "date": "2025-11-02",
-          "count": 0
-        },
-        {
-          "date": "2025-11-03",
-          "count": 1
-        },
-        {
-          "date": "2025-11-04",
-          "count": 0
-        },
-        {
-          "date": "2025-11-05",
-          "count": 0
-        },
-        {
-          "date": "2025-11-06",
-          "count": 0
-        },
-        {
-          "date": "2025-11-07",
-          "count": 0
-        },
-        {
-          "date": "2025-11-08",
-          "count": 0
-        }
-      ],
-      [
-        {
-          "date": "2025-11-09",
-          "count": 0
-        },
-        {
-          "date": "2025-11-10",
-          "count": 0
-        },
-        {
-          "date": "2025-11-11",
-          "count": 0
-        },
-        {
-          "date": "2025-11-12",
-          "count": 0
-        },
-        {
-          "date": "2025-11-13",
-          "count": 0
-        },
-        {
-          "date": "2025-11-14",
-          "count": 0
-        },
-        {
-          "date": "2025-11-15",
-          "count": 0
-        }
-      ],
-      [
-        {
-          "date": "2025-11-16",
-          "count": 0
-        },
-        {
-          "date": "2025-11-17",
-          "count": 0
-        },
-        {
-          "date": "2025-11-18",
-          "count": 0
-        },
-        {
-          "date": "2025-11-19",
-          "count": 0
-        },
-        {
-          "date": "2025-11-20",
-          "count": 0
-        },
-        {
-          "date": "2025-11-21",
-          "count": 0
-        },
-        {
-          "date": "2025-11-22",
-          "count": 0
-        }
-      ],
-      [
-        {
-          "date": "2025-11-23",
-          "count": 0
-        },
-        {
-          "date": "2025-11-24",
-          "count": 0
-        },
-        {
-          "date": "2025-11-25",
-          "count": 0
-        },
-        {
-          "date": "2025-11-26",
-          "count": 0
-        },
-        {
-          "date": "2025-11-27",
-          "count": 0
-        },
-        {
-          "date": "2025-11-28",
-          "count": 0
-        },
-        {
-          "date": "2025-11-29",
-          "count": 0
-        }
-      ],
       [
         {
           "date": "2025-11-30",
@@ -435,7 +81,7 @@
         },
         {
           "date": "2025-12-16",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2025-12-17",
@@ -443,7 +89,7 @@
         },
         {
           "date": "2025-12-18",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2025-12-19",
@@ -457,7 +103,7 @@
       [
         {
           "date": "2025-12-21",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2025-12-22",
@@ -465,7 +111,7 @@
         },
         {
           "date": "2025-12-23",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2025-12-24",
@@ -495,7 +141,7 @@
         },
         {
           "date": "2025-12-30",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2025-12-31",
@@ -507,7 +153,7 @@
         },
         {
           "date": "2026-01-02",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-01-03",
@@ -517,7 +163,7 @@
       [
         {
           "date": "2026-01-04",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-01-05",
@@ -529,11 +175,11 @@
         },
         {
           "date": "2026-01-07",
-          "count": 5
+          "count": 0
         },
         {
           "date": "2026-01-08",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-01-09",
@@ -547,7 +193,7 @@
       [
         {
           "date": "2026-01-11",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-01-12",
@@ -623,7 +269,7 @@
         },
         {
           "date": "2026-01-29",
-          "count": 10
+          "count": 0
         },
         {
           "date": "2026-01-30",
@@ -641,15 +287,15 @@
         },
         {
           "date": "2026-02-02",
-          "count": 4
+          "count": 0
         },
         {
           "date": "2026-02-03",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-02-04",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-02-05",
@@ -661,7 +307,7 @@
         },
         {
           "date": "2026-02-07",
-          "count": 1
+          "count": 0
         }
       ],
       [
@@ -675,7 +321,7 @@
         },
         {
           "date": "2026-02-10",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-02-11",
@@ -799,7 +445,7 @@
         },
         {
           "date": "2026-03-11",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-03-12",
@@ -807,7 +453,7 @@
         },
         {
           "date": "2026-03-13",
-          "count": 7
+          "count": 0
         },
         {
           "date": "2026-03-14",
@@ -817,11 +463,11 @@
       [
         {
           "date": "2026-03-15",
-          "count": 4
+          "count": 0
         },
         {
           "date": "2026-03-16",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-03-17",
@@ -829,25 +475,25 @@
         },
         {
           "date": "2026-03-18",
-          "count": 7
+          "count": 0
         },
         {
           "date": "2026-03-19",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-03-20",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-03-21",
-          "count": 3
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-03-22",
-          "count": 11
+          "count": 0
         },
         {
           "date": "2026-03-23",
@@ -855,7 +501,7 @@
         },
         {
           "date": "2026-03-24",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-03-25",
@@ -877,7 +523,7 @@
       [
         {
           "date": "2026-03-29",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-03-30",
@@ -897,11 +543,11 @@
         },
         {
           "date": "2026-04-03",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-04-04",
-          "count": 1
+          "count": 0
         }
       ],
       [
@@ -915,7 +561,7 @@
         },
         {
           "date": "2026-04-07",
-          "count": 3
+          "count": 0
         },
         {
           "date": "2026-04-08",
@@ -1151,7 +797,7 @@
         },
         {
           "date": "2026-06-01",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-06-02",
@@ -1159,7 +805,7 @@
         },
         {
           "date": "2026-06-03",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-06-04",
@@ -1167,21 +813,21 @@
         },
         {
           "date": "2026-06-05",
-          "count": 21
+          "count": 0
         },
         {
           "date": "2026-06-06",
-          "count": 18
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-06-07",
-          "count": 10
+          "count": 0
         },
         {
           "date": "2026-06-08",
-          "count": 26
+          "count": 0
         },
         {
           "date": "2026-06-09",
@@ -1189,25 +835,25 @@
         },
         {
           "date": "2026-06-10",
-          "count": 16
+          "count": 0
         },
         {
           "date": "2026-06-11",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-06-12",
-          "count": 0
+          "count": 1
         },
         {
           "date": "2026-06-13",
-          "count": 0
+          "count": 2
         }
       ],
       [
         {
           "date": "2026-06-14",
-          "count": 0
+          "count": 1
         },
         {
           "date": "2026-06-15",
@@ -1223,15 +869,15 @@
         },
         {
           "date": "2026-06-18",
-          "count": 30
+          "count": 0
         },
         {
           "date": "2026-06-19",
-          "count": 20
+          "count": 0
         },
         {
           "date": "2026-06-20",
-          "count": 4
+          "count": 0
         }
       ],
       [
@@ -1245,7 +891,7 @@
         },
         {
           "date": "2026-06-23",
-          "count": 0
+          "count": 1
         },
         {
           "date": "2026-06-24",
@@ -1271,7 +917,7 @@
         },
         {
           "date": "2026-06-29",
-          "count": 0
+          "count": 1
         },
         {
           "date": "2026-06-30",
@@ -1283,7 +929,7 @@
         },
         {
           "date": "2026-07-02",
-          "count": 12
+          "count": 0
         },
         {
           "date": "2026-07-03",
@@ -1291,7 +937,7 @@
         },
         {
           "date": "2026-07-04",
-          "count": 13
+          "count": 0
         }
       ],
       [
@@ -1301,41 +947,41 @@
         },
         {
           "date": "2026-07-06",
-          "count": 44
+          "count": 0
         },
         {
           "date": "2026-07-07",
-          "count": 12
+          "count": 0
         },
         {
           "date": "2026-07-08",
-          "count": 16
+          "count": 0
         },
         {
           "date": "2026-07-09",
-          "count": 6
+          "count": 0
         },
         {
           "date": "2026-07-10",
-          "count": 46
+          "count": 0
         },
         {
           "date": "2026-07-11",
-          "count": 8
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-07-12",
-          "count": 24
+          "count": 0
         },
         {
           "date": "2026-07-13",
-          "count": 34
+          "count": 0
         },
         {
           "date": "2026-07-14",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-07-15",
@@ -1343,29 +989,29 @@
         },
         {
           "date": "2026-07-16",
-          "count": 5
+          "count": 0
         },
         {
           "date": "2026-07-17",
-          "count": 8
+          "count": 0
         },
         {
           "date": "2026-07-18",
-          "count": 10
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-07-19",
-          "count": 21
+          "count": 0
         },
         {
           "date": "2026-07-20",
-          "count": 4
+          "count": 0
         },
         {
           "date": "2026-07-21",
-          "count": 8
+          "count": 0
         },
         {
           "date": "2026-07-22",
@@ -1381,25 +1027,25 @@
         },
         {
           "date": "2026-07-25",
-          "count": 27
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-07-26",
-          "count": 18
+          "count": 0
         },
         {
           "date": "2026-07-27",
-          "count": 20
+          "count": 0
         },
         {
           "date": "2026-07-28",
-          "count": 39
+          "count": 0
         },
         {
           "date": "2026-07-29",
-          "count": 26
+          "count": 0
         },
         {
           "date": "2026-07-30",
@@ -1407,29 +1053,29 @@
         },
         {
           "date": "2026-07-31",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-08-01",
-          "count": 34
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-08-02",
-          "count": 14
+          "count": 0
         },
         {
           "date": "2026-08-03",
-          "count": 12
+          "count": 0
         },
         {
           "date": "2026-08-04",
-          "count": 12
+          "count": 0
         },
         {
           "date": "2026-08-05",
-          "count": 1
+          "count": 0
         },
         {
           "date": "2026-08-06",
@@ -1441,47 +1087,47 @@
         },
         {
           "date": "2026-08-08",
-          "count": 93
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-08-09",
-          "count": 34
+          "count": 0
         },
         {
           "date": "2026-08-10",
-          "count": 95
+          "count": 0
         },
         {
           "date": "2026-08-11",
-          "count": 160
+          "count": 0
         },
         {
           "date": "2026-08-12",
-          "count": 170
+          "count": 0
         },
         {
           "date": "2026-08-13",
-          "count": 54
+          "count": 0
         },
         {
           "date": "2026-08-14",
-          "count": 67
+          "count": 0
         },
         {
           "date": "2026-08-15",
-          "count": 97
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-08-16",
-          "count": 80
+          "count": 0
         },
         {
           "date": "2026-08-17",
-          "count": 22
+          "count": 0
         },
         {
           "date": "2026-08-18",
@@ -1493,21 +1139,21 @@
         },
         {
           "date": "2026-08-20",
-          "count": 13
+          "count": 0
         },
         {
           "date": "2026-08-21",
-          "count": 41
+          "count": 0
         },
         {
           "date": "2026-08-22",
-          "count": 70
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-08-23",
-          "count": 24
+          "count": 0
         },
         {
           "date": "2026-08-24",
@@ -1515,15 +1161,15 @@
         },
         {
           "date": "2026-08-25",
-          "count": 11
+          "count": 0
         },
         {
           "date": "2026-08-26",
-          "count": 48
+          "count": 0
         },
         {
           "date": "2026-08-27",
-          "count": 19
+          "count": 0
         },
         {
           "date": "2026-08-28",
@@ -1531,77 +1177,77 @@
         },
         {
           "date": "2026-08-29",
-          "count": 10
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-08-30",
-          "count": 17
+          "count": 0
         },
         {
           "date": "2026-08-31",
-          "count": 95
+          "count": 0
         },
         {
           "date": "2026-09-01",
-          "count": 36
+          "count": 0
         },
         {
           "date": "2026-09-02",
-          "count": 59
+          "count": 0
         },
         {
           "date": "2026-09-03",
-          "count": 56
+          "count": 0
         },
         {
           "date": "2026-09-04",
-          "count": 66
+          "count": 0
         },
         {
           "date": "2026-09-05",
-          "count": 76
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-09-06",
-          "count": 21
+          "count": 0
         },
         {
           "date": "2026-09-07",
-          "count": 5
+          "count": 0
         },
         {
           "date": "2026-09-08",
-          "count": 29
+          "count": 0
         },
         {
           "date": "2026-09-09",
-          "count": 13
+          "count": 0
         },
         {
           "date": "2026-09-10",
-          "count": 5
+          "count": 0
         },
         {
           "date": "2026-09-11",
-          "count": 4
+          "count": 0
         },
         {
           "date": "2026-09-12",
-          "count": 9
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-09-13",
-          "count": 6
+          "count": 0
         },
         {
           "date": "2026-09-14",
-          "count": 3
+          "count": 0
         },
         {
           "date": "2026-09-15",
@@ -1609,11 +1255,11 @@
         },
         {
           "date": "2026-09-16",
-          "count": 2
+          "count": 0
         },
         {
           "date": "2026-09-17",
-          "count": 5
+          "count": 0
         },
         {
           "date": "2026-09-18",
@@ -1621,33 +1267,33 @@
         },
         {
           "date": "2026-09-19",
-          "count": 3
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-09-20",
-          "count": 5
+          "count": 0
         },
         {
           "date": "2026-09-21",
-          "count": 12
+          "count": 0
         },
         {
           "date": "2026-09-22",
-          "count": 14
+          "count": 0
         },
         {
           "date": "2026-09-23",
-          "count": 12
+          "count": 0
         },
         {
           "date": "2026-09-24",
-          "count": 14
+          "count": 0
         },
         {
           "date": "2026-09-25",
-          "count": 11
+          "count": 0
         },
         {
           "date": "2026-09-26",
@@ -1657,53 +1303,53 @@
       [
         {
           "date": "2026-09-27",
-          "count": 15
+          "count": 0
         },
         {
           "date": "2026-09-28",
-          "count": 18
+          "count": 0
         },
         {
           "date": "2026-09-29",
-          "count": 15
+          "count": 0
         },
         {
           "date": "2026-09-30",
-          "count": 5
+          "count": 0
         },
         {
           "date": "2026-10-01",
-          "count": 13
+          "count": 0
         },
         {
           "date": "2026-10-02",
-          "count": 8
+          "count": 0
         },
         {
           "date": "2026-10-03",
-          "count": 7
+          "count": 0
         }
       ],
       [
         {
           "date": "2026-10-04",
-          "count": 11
+          "count": 0
         },
         {
           "date": "2026-10-05",
-          "count": 6
+          "count": 0
         },
         {
           "date": "2026-10-06",
-          "count": 6
+          "count": 0
         },
         {
           "date": "2026-10-07",
-          "count": 10
+          "count": 0
         },
         {
           "date": "2026-10-08",
-          "count": 3
+          "count": 0
         },
         {
           "date": "2026-10-09",
@@ -1711,336 +1357,254 @@
         },
         {
           "date": "2026-10-10",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-11",
+          "count": 0
+        },
+        {
+          "date": "2026-10-12",
+          "count": 0
+        },
+        {
+          "date": "2026-10-13",
+          "count": 0
+        },
+        {
+          "date": "2026-10-14",
+          "count": 0
+        },
+        {
+          "date": "2026-10-15",
+          "count": 0
+        },
+        {
+          "date": "2026-10-16",
+          "count": 0
+        },
+        {
+          "date": "2026-10-17",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-18",
+          "count": 0
+        },
+        {
+          "date": "2026-10-19",
+          "count": 0
+        },
+        {
+          "date": "2026-10-20",
+          "count": 0
+        },
+        {
+          "date": "2026-10-21",
+          "count": 0
+        },
+        {
+          "date": "2026-10-22",
+          "count": 0
+        },
+        {
+          "date": "2026-10-23",
+          "count": 0
+        },
+        {
+          "date": "2026-10-24",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-25",
+          "count": 0
+        },
+        {
+          "date": "2026-10-26",
+          "count": 0
+        },
+        {
+          "date": "2026-10-27",
+          "count": 0
+        },
+        {
+          "date": "2026-10-28",
+          "count": 0
+        },
+        {
+          "date": "2026-10-29",
+          "count": 0
+        },
+        {
+          "date": "2026-10-30",
+          "count": 0
+        },
+        {
+          "date": "2026-10-31",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-01",
+          "count": 0
+        },
+        {
+          "date": "2026-11-02",
+          "count": 0
+        },
+        {
+          "date": "2026-11-03",
+          "count": 0
+        },
+        {
+          "date": "2026-11-04",
+          "count": 0
+        },
+        {
+          "date": "2026-11-05",
+          "count": 0
+        },
+        {
+          "date": "2026-11-06",
+          "count": 0
+        },
+        {
+          "date": "2026-11-07",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-08",
+          "count": 0
+        },
+        {
+          "date": "2026-11-09",
+          "count": 0
+        },
+        {
+          "date": "2026-11-10",
+          "count": 0
+        },
+        {
+          "date": "2026-11-11",
+          "count": 0
+        },
+        {
+          "date": "2026-11-12",
+          "count": 0
+        },
+        {
+          "date": "2026-11-13",
+          "count": 0
+        },
+        {
+          "date": "2026-11-14",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-15",
+          "count": 0
+        },
+        {
+          "date": "2026-11-16",
+          "count": 0
+        },
+        {
+          "date": "2026-11-17",
           "count": 2
+        },
+        {
+          "date": "2026-11-18",
+          "count": 0
+        },
+        {
+          "date": "2026-11-19",
+          "count": 0
+        },
+        {
+          "date": "2026-11-20",
+          "count": 0
+        },
+        {
+          "date": "2026-11-21",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-22",
+          "count": 0
+        },
+        {
+          "date": "2026-11-23",
+          "count": 0
+        },
+        {
+          "date": "2026-11-24",
+          "count": 0
+        },
+        {
+          "date": "2026-11-25",
+          "count": 0
+        },
+        {
+          "date": "2026-11-26",
+          "count": 0
+        },
+        {
+          "date": "2026-11-27",
+          "count": 0
+        },
+        {
+          "date": "2026-11-28",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-29",
+          "count": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 0
+        },
+        {
+          "date": "2026-12-01",
+          "count": 0
+        },
+        {
+          "date": "2026-12-02",
+          "count": 0
+        },
+        {
+          "date": "2026-12-03",
+          "count": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 0
+        },
+        {
+          "date": "2026-12-05",
+          "count": 0
         }
       ]
     ]
   },
   "repos": {
-    "Deepnar/ice": {
-      "repo": "Deepnar/ice",
-      "fork": false,
-      "upstream": null,
-      "stars": 3,
-      "forks": 0,
-      "language": "Python",
-      "license": "Apache License 2.0",
-      "topics": [
-        "fastapi",
-        "information-retrieval",
-        "knowledge-graph",
-        "llm",
-        "local-first",
-        "memory",
-        "ollama",
-        "pgvector"
-      ],
-      "created": "2026-07-16",
-      "pushed": "2026-10-08",
-      "homepage": null,
-      "archived": false,
-      "tags": 1,
-      "release": "v2-paper-eval",
-      "url": "https://github.com/Deepnar/ice"
-    },
-    "Deepnar/presentation-forge": {
-      "repo": "Deepnar/presentation-forge",
-      "fork": false,
-      "upstream": null,
-      "stars": 16,
-      "forks": 0,
-      "language": "JavaScript",
-      "license": "MIT License",
-      "topics": [
-        "academic",
-        "document-generation",
-        "docx",
-        "education",
-        "llm",
-        "local-first",
-        "nodejs",
-        "ollama"
-      ],
-      "created": "2026-08-10",
-      "pushed": "2026-10-10",
-      "homepage": null,
-      "archived": false,
-      "tags": 1,
-      "release": "v0.1.0",
-      "url": "https://github.com/Deepnar/presentation-forge"
-    },
-    "Deepnar/timetable-generator": {
-      "repo": "Deepnar/timetable-generator",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "license": "MIT License",
-      "topics": [
-        "constraint-satisfaction",
-        "education",
-        "fastapi",
-        "or-tools",
-        "postgresql",
-        "python",
-        "scheduling",
-        "sqlalchemy"
-      ],
-      "created": "2026-03-17",
-      "pushed": "2026-08-16",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/timetable-generator"
-    },
-    "Deepnar/prompt-routing-classifier": {
-      "repo": "Deepnar/prompt-routing-classifier",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Jupyter Notebook",
-      "license": "MIT License",
-      "topics": [
-        "multi-label-classification",
-        "nlp",
-        "scikit-learn",
-        "sentence-transformers",
-        "text-classification"
-      ],
-      "created": "2026-03-13",
-      "pushed": "2026-03-13",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/prompt-routing-classifier"
-    },
-    "Deepnar/orien-config": {
-      "repo": "Deepnar/orien-config",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Lua",
-      "license": null,
-      "topics": [],
-      "created": "2026-08-25",
-      "pushed": "2026-09-27",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/orien-config"
-    },
-    "Deepnar/NEXUS-Fraud-Detection": {
-      "repo": "Deepnar/NEXUS-Fraud-Detection",
-      "fork": true,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "TypeScript",
-      "license": null,
-      "topics": [],
-      "created": "2026-09-23",
-      "pushed": "2026-10-02",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/NEXUS-Fraud-Detection"
-    },
-    "Deepnar/CivicResolve": {
-      "repo": "Deepnar/CivicResolve",
-      "fork": true,
-      "upstream": null,
-      "stars": 1,
-      "forks": 0,
-      "language": "TypeScript",
-      "license": null,
-      "topics": [],
-      "created": "2026-08-14",
-      "pushed": "2026-08-14",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/CivicResolve"
-    },
-    "Deepnar/rapidrail-utf-project": {
-      "repo": "Deepnar/rapidrail-utf-project",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Java",
-      "license": null,
-      "topics": [
-        "full-stack",
-        "java",
-        "mysql",
-        "spring-boot"
-      ],
-      "created": "2026-01-07",
-      "pushed": "2026-08-02",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/rapidrail-utf-project"
-    },
-    "Deepnar/iis-mini-fraud": {
-      "repo": "Deepnar/iis-mini-fraud",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "license": null,
-      "topics": [],
-      "created": "2026-09-21",
-      "pushed": "2026-09-22",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/iis-mini-fraud"
-    },
-    "Deepnar/micrograd-from-scratch": {
-      "repo": "Deepnar/micrograd-from-scratch",
-      "fork": false,
-      "upstream": null,
-      "stars": 1,
-      "forks": 0,
-      "language": "Jupyter Notebook",
-      "license": null,
-      "topics": [
-        "autodiff",
-        "backpropagation",
-        "deep-learning",
-        "numpy"
-      ],
-      "created": "2026-02-02",
-      "pushed": "2026-02-02",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/micrograd-from-scratch"
-    },
-    "Deepnar/gradient-descent-from-scratch": {
-      "repo": "Deepnar/gradient-descent-from-scratch",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Jupyter Notebook",
-      "license": null,
-      "topics": [],
-      "created": "2026-01-29",
-      "pushed": "2026-01-29",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/gradient-descent-from-scratch"
-    },
-    "Deepnar/wine-quality-regression": {
-      "repo": "Deepnar/wine-quality-regression",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Jupyter Notebook",
-      "license": null,
-      "topics": [],
-      "created": "2026-01-29",
-      "pushed": "2026-01-29",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/wine-quality-regression"
-    },
-    "Deepnar/titanic-ml-pipeline": {
-      "repo": "Deepnar/titanic-ml-pipeline",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Jupyter Notebook",
-      "license": null,
-      "topics": [],
-      "created": "2026-01-29",
-      "pushed": "2026-01-29",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/titanic-ml-pipeline"
-    },
-    "Deepnar/ppo-clip-demo": {
-      "repo": "Deepnar/ppo-clip-demo",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "license": null,
-      "topics": [],
-      "created": "2026-09-09",
-      "pushed": "2026-09-22",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/ppo-clip-demo"
-    },
-    "Deepnar/DS-Practice": {
-      "repo": "Deepnar/DS-Practice",
-      "fork": false,
-      "upstream": null,
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "license": null,
-      "topics": [
-        "algorithms",
-        "computer-networks",
-        "data-structures",
-        "java",
-        "operating-systems",
-        "python"
-      ],
-      "created": "2025-07-26",
-      "pushed": "2026-08-02",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/DS-Practice"
-    },
-    "Deepnar/hostel-room-allocation-system": {
-      "repo": "Deepnar/hostel-room-allocation-system",
-      "fork": false,
-      "upstream": null,
-      "stars": 1,
-      "forks": 0,
-      "language": "Java",
-      "license": null,
-      "topics": [],
-      "created": "2026-02-03",
-      "pushed": "2026-02-07",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/hostel-room-allocation-system"
-    },
-    "Deepnar/EcommerceClient": {
-      "repo": "Deepnar/EcommerceClient",
+    "ismail-hafiane/portfolio": {
+      "repo": "ismail-hafiane/portfolio",
       "fork": false,
       "upstream": null,
       "stars": 0,
@@ -2048,54 +1612,64 @@
       "language": "HTML",
       "license": null,
       "topics": [],
-      "created": "2025-10-28",
-      "pushed": "2025-11-03",
-      "homepage": null,
+      "created": "2026-11-17",
+      "pushed": "2026-11-17",
+      "homepage": "https://portfolio-ismail-8d99.vercel.app",
       "archived": false,
       "tags": 0,
       "release": null,
-      "url": "https://github.com/Deepnar/EcommerceClient"
+      "url": "https://github.com/ismail-hafiane/portfolio"
     },
-    "Deepnar/Quiz-Game": {
-      "repo": "Deepnar/Quiz-Game",
-      "fork": false,
-      "upstream": null,
-      "stars": 1,
-      "forks": 0,
-      "language": "Python",
-      "license": null,
-      "topics": [],
-      "created": "2025-06-19",
-      "pushed": "2025-06-19",
-      "homepage": null,
-      "archived": false,
-      "tags": 0,
-      "release": null,
-      "url": "https://github.com/Deepnar/Quiz-Game"
-    },
-    "Deepnar/deepnar-workstation": {
-      "repo": "Deepnar/deepnar-workstation",
+    "ismail-hafiane/goinfra": {
+      "repo": "ismail-hafiane/goinfra",
       "fork": false,
       "upstream": null,
       "stars": 0,
       "forks": 0,
-      "language": "TypeScript",
-      "license": "MIT License",
-      "topics": [
-        "interactive",
-        "nextjs",
-        "portfolio-website",
-        "typescript",
-        "xtermjs",
-        "zustand"
-      ],
-      "created": "2026-09-27",
-      "pushed": "2026-10-10",
-      "homepage": "https://deepnar-workstation.vercel.app",
+      "language": "Go",
+      "license": "MIT",
+      "topics": [],
+      "created": "2026-06-23",
+      "pushed": "2026-06-29",
+      "homepage": null,
       "archived": false,
-      "tags": 1,
+      "tags": 0,
       "release": null,
-      "url": "https://github.com/Deepnar/deepnar-workstation"
+      "url": "https://github.com/ismail-hafiane/goinfra"
+    },
+    "ismail-hafiane/sysadmin-infra-project": {
+      "repo": "ismail-hafiane/sysadmin-infra-project",
+      "fork": false,
+      "upstream": null,
+      "stars": 0,
+      "forks": 0,
+      "language": null,
+      "license": null,
+      "topics": [],
+      "created": "2026-06-12",
+      "pushed": "2026-06-14",
+      "homepage": null,
+      "archived": false,
+      "tags": 0,
+      "release": null,
+      "url": "https://github.com/ismail-hafiane/sysadmin-infra-project"
+    },
+    "ismail-hafiane/ismail-hafiane": {
+      "repo": "ismail-hafiane/ismail-hafiane",
+      "fork": false,
+      "upstream": null,
+      "stars": 0,
+      "forks": 0,
+      "language": null,
+      "license": null,
+      "topics": [],
+      "created": "2026-06-13",
+      "pushed": "2026-06-13",
+      "homepage": null,
+      "archived": false,
+      "tags": 0,
+      "release": null,
+      "url": "https://github.com/ismail-hafiane/ismail-hafiane"
     }
   }
 }

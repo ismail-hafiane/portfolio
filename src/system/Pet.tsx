@@ -625,7 +625,7 @@ export function Pet({ anchor }: { anchor: "desktop" | "status" }) {
     if (s.dockVisible && tab?.kind === "agent") return one(["agent", "agent", "nonsense"] as PryPool[]);
     const buf = s.activeBuffer ?? "";
     if (buf.includes("resume.pdf")) return "resume";
-    if (buf.includes("/research/") || buf.includes("lsrep")) return one(["research", "research", "projects"] as PryPool[]);
+    if (buf.includes("/research/") || buf.includes("learning")) return one(["research", "research", "projects"] as PryPool[]);
     if (buf.includes("/projects/")) return one(["projects", "projects", "research", "coding"] as PryPool[]);
     if (buf.includes("/about/")) return one(["observations", "idle"] as PryPool[]);
     return one(IDLE_CHATTER);

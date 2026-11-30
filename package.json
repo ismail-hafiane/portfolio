@@ -1,9 +1,9 @@
 {
-  "name": "deepnar-workstation",
+  "name": "ismail-workstation",
   "version": "0.1.0",
   "private": false,
   "license": "MIT",
-  "description": "Deepesh Sonar's portfolio as a browser-based research/development workstation.",
+  "description": "Ismail Hafiane's portfolio as a browser-based NOC/systems workstation.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

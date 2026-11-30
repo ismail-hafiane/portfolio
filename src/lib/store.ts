@@ -150,7 +150,7 @@ function loadSettings(): Settings {
   }
   const base: Settings = { motion, vimKeys: false, sound: true, ambient: false, volume: 0.35, petRoam: true, petSize: 1 };
   try {
-    const raw = localStorage.getItem("deepnar-settings");
+    const raw = localStorage.getItem("ismail-settings");
     if (raw) return { ...base, ...JSON.parse(raw) };
   } catch {
     /* defaults */
@@ -421,7 +421,7 @@ export const useShell = create<ShellState>((set) => ({
     set((s) => ({ expanded: [...new Set([...s.expanded, ...ancestorsOf(path)])] })),
   setExplorerWidth: (n) => {
     try {
-      localStorage.setItem("deepnar-explorer-w", String(n));
+      localStorage.setItem("ismail-explorer-w", String(n));
     } catch {
       /* private mode */
     }
@@ -429,7 +429,7 @@ export const useShell = create<ShellState>((set) => ({
   },
   setDockWidth: (n) => {
     try {
-      localStorage.setItem("deepnar-dock-w", String(n));
+      localStorage.setItem("ismail-dock-w", String(n));
     } catch {
       /* private mode */
     }
@@ -505,7 +505,7 @@ export const useShell = create<ShellState>((set) => ({
   toggle: (k) => set((s) => ({ [k]: !s[k] }) as Partial<ShellState>),
   setPet: (on) => {
     try {
-      localStorage.setItem("deepnar-pet", on ? "on" : "off");
+      localStorage.setItem("ismail-pet", on ? "on" : "off");
     } catch {
       /* private mode */
     }
@@ -514,7 +514,7 @@ export const useShell = create<ShellState>((set) => ({
   setPetMode: (m) => set({ petMode: m }),
   setTheme: (t) => {
     try {
-      localStorage.setItem("deepnar-theme", t);
+      localStorage.setItem("ismail-theme", t);
       document.documentElement.dataset.theme = t;
     } catch {
       /* private mode */
@@ -525,7 +525,7 @@ export const useShell = create<ShellState>((set) => ({
     set((s) => {
       const next = { ...s.settings, ...patch };
       try {
-        localStorage.setItem("deepnar-settings", JSON.stringify(next));
+        localStorage.setItem("ismail-settings", JSON.stringify(next));
       } catch {
         /* private mode */
       }
@@ -544,8 +544,8 @@ export function hydratePrefs() {
   try {
     document.documentElement.dataset.theme = "light";
     useShell.setState({ theme: "light" });
-    if (localStorage.getItem("deepnar-pet") === "off") useShell.setState({ petOn: false });
-    useShell.setState({ settings: loadSettings(), explorerWidth: num("deepnar-explorer-w", 240), dockWidth: num("deepnar-dock-w", 380) });
+    if (localStorage.getItem("ismail-pet") === "off") useShell.setState({ petOn: false });
+    useShell.setState({ settings: loadSettings(), explorerWidth: num("ismail-explorer-w", 240), dockWidth: num("ismail-dock-w", 380) });
   } catch {
     /* private mode */
   }

@@ -1,8 +1,27 @@
 // V3 screenshot sweep → ~/.hermes/cache/scratch/v3-*.png
 import { chromium } from "playwright-core";
-import { mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
+const BASE = process.env.BASE_URL || "http://127.0.0.1:3001";
+
+function detectChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    process.env.LOCALAPPDATA && `${process.env.LOCALAPPDATA}\\Google\\Chrome\\Application\\chrome.exe`,
+    process.env.PROGRAMFILES && `${process.env.PROGRAMFILES}\\Google\\Chrome\\Application\\chrome.exe`,
+    process.env["PROGRAMFILES(X86)"] && `${process.env["PROGRAMFILES(X86)"]}\\Google\\Chrome\\Application\\chrome.exe`,
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "/opt/google/chrome/chrome",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+  ].filter(Boolean);
+  const found = candidates.find((p) => existsSync(p));
+  if (!found) throw new Error("Chrome not found. Set CHROME_PATH to a Chrome/Chromium executable.");
+  return found;
+}
 
 const DIR = process.env.TMPDIR || join(tmpdir(), "hermes-scratch");
 const shots = [];
@@ -13,10 +32,10 @@ const shot = async (page, name) => {
   console.log("shot", name);
 };
 
-const browser = await chromium.launch({ executablePath: "/opt/google/chrome/chrome", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ executablePath: detectChrome(), args: ["--no-sandbox"] });
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
-await page.addInitScript(() => { try { localStorage.setItem("deepnar-theme", "dark"); localStorage.setItem("deepnar-seen", "1"); localStorage.setItem("deepnar-onboard", "1"); localStorage.setItem("deepnar-hint-seen", "1"); } catch {} });
+await page.addInitScript(() => { try { localStorage.setItem("ismail-theme", "dark"); localStorage.setItem("ismail-seen", "1"); localStorage.setItem("ismail-onboard", "1"); localStorage.setItem("ismail-hint-seen", "1"); } catch {} });
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e).slice(0, 160)));
 
@@ -55,7 +74,7 @@ const ask = async (q) => {
 };
 
 // 1-2. boot + greeter
-await page.goto("http://127.0.0.1:3001/?boot=1", { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE}/?boot=1`, { waitUntil: "domcontentloaded" });
 await page.waitForTimeout(450);
 await shot(page, "1-boot");
 await page.waitForTimeout(1500);
@@ -73,15 +92,15 @@ await shot(page, "3b-launchers");
 await page.keyboard.press("Alt+1");
 await page.waitForTimeout(900);
 
-// 5-6. browser ice + ice buffer
-await term("cd ~/projects/ice");
+// 5-6. browser goinfra + goinfra buffer
+await term("cd ~/projects/goinfra");
 await page.keyboard.press("Escape");
 await page.waitForTimeout(300);
 await shot(page, "5-browser");
 await term("open README.md");
 await page.waitForTimeout(500);
 await shot(page, "6-buffer");
-await term("open ~/projects/systems/orien-config/README.md");
+await term("open ~/projects/sysadmin-infra-project/README.md");
 await page.waitForTimeout(500);
 await shot(page, "6b-rail");
 
@@ -98,7 +117,7 @@ await shot(page, "8-twotabs");
 
 // 9. agent convo
 await ask("hi");
-await ask("what is ICE?");
+await ask("what is GoInfra?");
 await shot(page, "9-agent");
 
 // 10-11. oss + calendar
@@ -107,12 +126,12 @@ await term("cd ~/oss");
 await page.keyboard.press("Escape");
 await page.waitForTimeout(300);
 await shot(page, "10-oss");
-await term("open ~/oss/merged/modeldock-221.md");
+await term("open ~/oss/repositories.md");
 await page.waitForTimeout(500);
-await shot(page, "11-oss-pr");
+await shot(page, "11-oss-empty");
 
 // 12. research
-await term("open ~/research/lsrep-ice/README.md");
+await term("open ~/research/learning/README.md");
 await page.waitForTimeout(500);
 await shot(page, "12-research");
 
@@ -146,7 +165,7 @@ await shot(page, "16-webtab");
 
 // 17. mobile
 await page.setViewportSize({ width: 390, height: 844 });
-await page.goto("http://127.0.0.1:3001/?open=~/projects/ice/README.md", { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE}/?open=~/projects/goinfra/README.md`, { waitUntil: "domcontentloaded" });
 await page.waitForTimeout(1800);
 await shot(page, "17-mobile");
 

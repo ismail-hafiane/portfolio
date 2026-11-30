@@ -10,7 +10,7 @@ function ensureApp() {
   const s = useShell.getState();
   if (s.phase !== "app") {
     try {
-      localStorage.setItem("deepnar-seen", "1");
+      localStorage.setItem("ismail-seen", "1");
     } catch {
       /* private mode */
     }
@@ -45,7 +45,7 @@ export default function Page() {
 
   useEffect(() => {
     hydratePrefs();
-    // deep links: ?open=~/projects/ice/README.md
+    // deep links: ?open=~/projects/goinfra/README.md
     try {
       const params = new URLSearchParams(window.location.search);
       const target = params.get("open");
@@ -53,14 +53,14 @@ export default function Page() {
         const path = target.startsWith("~") ? target.replace(/^~/, HOME) : target;
         const node = findNode(path) ?? findNode(`${HOME}/${path.replace(/^\//, "")}`);
         if (node) {
-          localStorage.setItem("deepnar-seen", "1");
+          localStorage.setItem("ismail-seen", "1");
           const s = useShell.getState();
           s.setPhase("app");
           s.openFile(node.path, node.kind);
           return;
         }
       }
-      if (!localStorage.getItem("deepnar-seen")) return; // first visit → boot
+      if (!localStorage.getItem("ismail-seen")) return; // first visit → boot
       useShell.getState().setPhase("greeter");
     } catch {
       /* private mode */
@@ -174,7 +174,7 @@ export default function Page() {
         const map: Record<string, () => void> = {
           f: () => s.toggle("paletteOpen"),
           p: () => s.navTo(`${HOME}/projects`),
-          r: () => s.navTo(`${HOME}/research/lsrep-ice`),
+          r: () => s.navTo(`${HOME}/research/learning`),
           o: () => s.navTo(`${HOME}/oss`),
           v: () => s.navTo(`${HOME}/about`),
           a: () => s.navTo(`${HOME}/about`),

@@ -2,6 +2,7 @@
 // the same nodes Explorer, finder, buffers and the agent read.
 // Sessions own their cwd; the component passes it in and stores the result.
 import { useShell } from "@/lib/store";
+import { profile } from "@/content/profile";
 import { HOME, ROOT, findNode, listDir, resolvePath, shortPath, searchVfs, type VNode } from "@/vfs/vfs";
 import { answer } from "@/lib/assistant/engine";
 import { sound } from "@/audio/engine";
@@ -22,14 +23,14 @@ export interface TermAction {
 
 const BOOT_TIME = Date.now();
 const FORTUNES = [
-  "evaluate honestly; the failure case is the interesting part.",
-  "memory is not storage. it is evolving state.",
-  "read the log before you blame the model.",
+  "read the dashboard before you blame the network.",
+  "logs are a narrative — corroborate before you conclude.",
   "small deterministic tools beat vague intelligent ones.",
+  "automation is patience compiled into a script.",
 ];
 
 function projectFromCwd(cwd: string): string | null {
-  const m = cwd.match(/^\/home\/deepnar\/projects\/(?:collaborations\/|practice\/)?([^/]+)/);
+  const m = cwd.match(/^\/home\/ismail\/projects\/(?:collaborations\/|practice\/)?([^/]+)/);
   return m ? m[1] : null;
 }
 
@@ -76,7 +77,7 @@ export function execCommand(raw: string, cwd: string): { lines: TermLine[]; cwd:
         out("go:        home · about · projects · research · oss · contact"),
         out("system:    neofetch · btop · history · clear (c)"),
         out("agent:     ask <question>  (local index, offline)"),
-        out("fun:       fortune · uname -a · man deepnar · pet · radio"),
+        out("fun:       fortune · uname -a · man ismail · pet · radio"),
       ]);
     case "ls": {
       const target = resolvePath(cwd, rest[0] ?? ".");
@@ -156,23 +157,24 @@ export function execCommand(raw: string, cwd: string): { lines: TermLine[]; cwd:
       return ok([out(`closed ${shortPath(active)}`)]);
     }
     case "whoami":
-      return ok([out("deepesh — deepnar@orien, guest session")]);
+      return ok([out(`${profile.name} — ${profile.handle}@${profile.host}, guest session`)]);
     case "hostname":
-      return ok([out("orien")]);
+      return ok([out(profile.host)]);
     case "uname":
-      return ok([out("Linux orien 6.16-arch1-1-guest x86_64 · workstation-shell")]);
+      return ok([out(`Linux ${profile.host} 6.16-guest x86_64 · workstation-shell`)]);
     case "man":
-      if (arg === "deepnar") return ok([out("DEEPNAR(1) — builds memory systems, evaluates them honestly, merges upstream. see ~/projects/ice")]);
+      if (arg === "ismail" || arg === profile.handle)
+        return ok([out(`ISMAIL(1) — ${profile.tagline}. see ~/about/README.md and ~/projects/goinfra`)]);
       return bad(`no manual entry for ${arg || "…"}`);
     case "neofetch": {
       const main = projects.filter((p) => p.kind !== "practice").length;
       return ok([
-        out("deepnar@orien", "ok"),
+        out(`${profile.handle}@${profile.host}`, "ok"),
         out("─────────────────", "dim"),
-        out("OS: Arch (CachyOS) · guest session"),
-        out("Shell: workstation-shell · Editor: nvim · Terminal: ghostty"),
+        out(`OS: ${profile.status.os} · guest session`),
+        out(`Shell: workstation-shell · Editor: ${profile.status.editor} · Terminal: terminal`),
         out(`Projects: ${main} · Repos: ${(gh as { repoCount: number }).repoCount} · Merged↑: ${(gh as { mergedPRs: number }).mergedPRs} lifetime`),
-        out("Research: LSREP (arXiv 2609.16730)"),
+        out("Learning: RHCSA · DevOps fundamentals · homelab"),
         out(`Uptime: ${Math.max(1, Math.round((Date.now() - BOOT_TIME) / 60000))} min · Theme: light`),
       ]);
     }
@@ -189,9 +191,10 @@ export function execCommand(raw: string, cwd: string): { lines: TermLine[]; cwd:
       return ok([out(`❝ ${FORTUNES[Math.floor(Math.random() * FORTUNES.length)]} ❞`, "dim")]);
     case "nvim":
     case "vim":
-      return ok([out("nvim is already everywhere here. try :e ~/projects/ice/README.md", "dim")]);
+      return ok([out("nvim is already everywhere here. try :e ~/projects/goinfra/README.md", "dim")]);
     case "sudo":
-      if (arg === "hire deepnar") return ok([out("[sudo] verified: merged upstream, paper on arXiv, evaluates honestly.", "ok"), out("proceed → open ~/contact.json", "ok")]);
+      if (arg === "hire ismail" || arg === "contact ismail")
+        return ok([out(`[sudo] ${profile.name} is open to NOC / SysAdmin / Cloud Support roles.`, "ok"), out("proceed → open ~/contact.json", "ok")]);
       return bad("[sudo] guest session is read-only. nice try.");
     case "rm":
       return bad("rm: guest session is read-only. nothing was harmed.");
@@ -242,7 +245,7 @@ export function execCommand(raw: string, cwd: string): { lines: TermLine[]; cwd:
       if (arg.includes("resume") || arg === "") {
         return bad("usage: download <path> — the CV is at ~/about/resume.pdf.");
       }
-      return bad("usage: download <path> — try a file under ~/about/evidence");
+      return bad("usage: download <path> — the CV is at ~/about/resume.pdf");
     case "history":
       return ok([out("(this shell keeps history with ↑↓ — session only)", "dim")]);
     case "c":
@@ -263,7 +266,7 @@ export function execCommand(raw: string, cwd: string): { lines: TermLine[]; cwd:
       ]);
     }
     case "ask": {
-      if (!arg) return bad("usage: ask <question> — e.g. ask why did you build ICE?");
+      if (!arg) return bad("usage: ask <question> — e.g. ask why was GoInfra built?");
       const a = answer(arg, { cwd, lastEntity: s.lastEntity, lastIntent: s.lastIntent });
       s.setAssistantCtx(a.entity, a.intent);
       s.setPetMode("thinking");

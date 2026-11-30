@@ -1,102 +1,120 @@
-// Regenerates src/generated/github.json from public data via gh.
-// Local sync-time only: needs gh auth. Deploy uses the generated file.
-import { execSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+// Regenerates src/generated/github.json from public GitHub API data.
+// Authoring-time only: builds ship the committed JSON and never call GitHub.
+import { writeFileSync } from "node:fs";
 
-const run = (cmd) => execSync(cmd, { encoding: "utf8" }).trim();
-const j = (cmd) => JSON.parse(run(cmd));
+const OWNER = "ismail-hafiane";
+const API = "https://api.github.com";
 const OUT = new URL("../src/generated/github.json", import.meta.url);
-
-// portfolio-declared repos: parse canonical owner/name straight from the
-// content model so the rail never drifts from the tree.
-const src = readFileSync(new URL("../src/content/projects.ts", import.meta.url), "utf8");
-const declared = [...new Set([...src.matchAll(/repo:\s*"([^"]+)"/g)].map((m) => m[1]))];
-
-const user = j(`gh api user --jq '{repos: .public_repos}'`);
-const repos = j(`gh repo list Deepnar --limit 50 --json name,stargazerCount`);
-const stars = repos
-  .filter((r) => r.stargazerCount > 0)
-  .sort((a, b) => b.stargazerCount - a.stargazerCount)
-  .slice(0, 8)
-  .map((r) => ({ repo: `Deepnar/${r.name}`, stars: r.stargazerCount }));
-const merged = j(`gh search prs --author Deepnar --merged --limit 30 --json title,url,repository`)
-  .map((p) => ({ title: p.title, repo: p.repository.nameWithOwner, url: p.url }));
-const open = j(`gh search prs --author Deepnar --state open --limit 30 --json title,url,repository`)
-  .map((p) => ({ title: p.title, repo: p.repository.nameWithOwner, url: p.url }));
-
-// Real contribution calendar: per-day counts for the last ~year.
-let calendar = { total: 0, weeks: [] };
-try {
-  const cal = j(`gh api graphql -f query='query { viewer { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' --jq '.data.viewer.contributionsCollection.contributionCalendar'`);
-  calendar = {
-    total: cal.totalContributions,
-    weeks: cal.weeks.map((w) => w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount }))),
-  };
-} catch {
-  console.log("graphql calendar unavailable — keeping previous calendar");
-  try {
-    const prev = JSON.parse(readFileSync(OUT, "utf8"));
-    calendar = prev.calendar ?? calendar;
-  } catch {
-    /* fresh */
-  }
-}
-
-// Per-repo metadata rail: durable facts only (no prose). Private repos stay
-// absent here — the UI renders `private source` from content instead.
-let prevRepos = {};
-try {
-  prevRepos = JSON.parse(readFileSync(OUT, "utf8")).repos ?? {};
-} catch {
-  /* fresh */
-}
-const rail = { ...prevRepos };
-for (const repo of declared) {
-  try {
-    const m = j(`gh repo view ${repo} --json nameWithOwner,isPrivate,isFork,parent,stargazerCount,forkCount,primaryLanguage,licenseInfo,latestRelease,repositoryTopics,createdAt,pushedAt,homepageUrl,isArchived,url`);
-    if (m.isPrivate) {
-      delete rail[repo];
-      continue;
-    }
-    let tagCount = null;
-    try {
-      tagCount = j(`gh api repos/${repo}/tags --paginate --jq 'length'`);
-    } catch {
-      /* tags unavailable */
-    }
-    rail[repo] = {
-      repo: m.nameWithOwner,
-      fork: m.isFork,
-      upstream: m.parent?.nameWithOwner ?? null,
-      stars: m.stargazerCount,
-      forks: m.forkCount,
-      language: m.primaryLanguage?.name ?? null,
-      license: m.licenseInfo?.spdxId ?? m.licenseInfo?.name ?? null,
-      topics: (m.repositoryTopics ?? []).map((t) => t.name).slice(0, 8),
-      created: (m.createdAt ?? "").slice(0, 10),
-      pushed: (m.pushedAt ?? "").slice(0, 10),
-      homepage: m.homepageUrl || null,
-      archived: m.isArchived,
-      tags: tagCount,
-      release: m.latestRelease?.tagName ?? null,
-      url: m.url,
-    };
-    console.log(`rail ${repo}: ★${m.stargazerCount} ${m.primaryLanguage?.name ?? ""}`);
-  } catch (e) {
-    console.log(`rail ${repo}: unavailable — keeping previous`);
-  }
-}
-
-const data = {
-  syncedAt: new Date().toISOString().slice(0, 10),
-  repoCount: user.repos,
-  stars,
-  mergedPRs: merged.length,
-  openPRs: open.length,
-  merged: merged.slice(0, 12),
-  open: open.slice(0, 12),
-  calendar,
-  repos: rail,
+const HEADERS = {
+  "User-Agent": "ismail-workstation-sync",
+  Accept: "application/vnd.github+json, application/vnd.github.symmetra-preview+json",
 };
-writeFileSync(OUT, JSON.stringify(data, null, 2));
-console.log(`synced ${data.syncedAt}: ${data.repoCount} repos, ${merged.length} merged, ${open.length} open, ${calendar.total} contributions, rail ${Object.keys(rail).length}`);
+
+async function api(path, fallback) {
+  try {
+    const res = await fetch(`${API}${path}`, { headers: HEADERS });
+    if (!res.ok) throw new Error(`${path}: ${res.status} ${res.statusText}`);
+    return await res.json();
+  } catch (err) {
+    console.warn(`sync-github: ${err instanceof Error ? err.message : String(err)}`);
+    return fallback;
+  }
+}
+
+const day = (d) => d.toISOString().slice(0, 10);
+const ymd = (s) => (s ? s.slice(0, 10) : "");
+
+// GitHub's unauthenticated REST API does not expose contribution days.
+// We derive a small, honest activity heatmap from public repo push dates.
+function contributionWeeks(repos, today = new Date()) {
+  const end = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+  end.setUTCDate(end.getUTCDate() + (6 - end.getUTCDay()));
+  const start = new Date(end);
+  start.setUTCDate(start.getUTCDate() - (53 * 7 - 1));
+
+  const counts = new Map();
+  for (const r of repos) {
+    for (const stamp of [ymd(r.created_at), ymd(r.pushed_at)]) {
+      if (!stamp) continue;
+      counts.set(stamp, (counts.get(stamp) ?? 0) + 1);
+    }
+  }
+
+  const weeks = [];
+  let total = 0;
+  for (let w = 0; w < 53; w++) {
+    const week = [];
+    for (let d = 0; d < 7; d++) {
+      const date = new Date(start);
+      date.setUTCDate(start.getUTCDate() + w * 7 + d);
+      const key = day(date);
+      const count = counts.get(key) ?? 0;
+      total += count;
+      week.push({ date: key, count });
+    }
+    weeks.push(week);
+  }
+  return { total, weeks };
+}
+
+const [user, repos, mergedSearch, openSearch] = await Promise.all([
+  api(`/users/${OWNER}`, { public_repos: 0 }),
+  api(`/users/${OWNER}/repos?per_page=100&sort=updated&type=owner`, []),
+  api(`/search/issues?q=author%3A${OWNER}+is%3Apr+is%3Amerged&per_page=100`, { total_count: 0, items: [] }),
+  api(`/search/issues?q=author%3A${OWNER}+is%3Apr+is%3Aopen&per_page=100`, { total_count: 0, items: [] }),
+]);
+
+const repoList = Array.isArray(repos) ? repos : [];
+const toPr = (i) => ({
+  title: i.title,
+  repo: i.repository_url ? i.repository_url.split("/").slice(-2).join("/") : "",
+  url: i.html_url,
+});
+const merged = (mergedSearch.items ?? []).map(toPr);
+const open = (openSearch.items ?? []).map(toPr);
+
+const stars = repoList
+  .filter((r) => r.stargazers_count > 0)
+  .sort((a, b) => b.stargazers_count - a.stargazers_count)
+  .slice(0, 8)
+  .map((r) => ({ repo: r.full_name, stars: r.stargazers_count }));
+
+const repoEntries = await Promise.all(repoList.map(async (r) => {
+  const [tags, release] = await Promise.all([
+    api(`/repos/${r.full_name}/tags?per_page=100`, []),
+    api(`/repos/${r.full_name}/releases/latest`, null),
+  ]);
+  return [r.full_name, {
+    repo: r.full_name,
+    fork: !!r.fork,
+    upstream: r.parent?.full_name ?? null,
+    stars: r.stargazers_count ?? 0,
+    forks: r.forks_count ?? 0,
+    language: r.language ?? null,
+    license: r.license?.spdx_id && r.license.spdx_id !== "NOASSERTION" ? r.license.spdx_id : null,
+    topics: r.topics ?? [],
+    created: ymd(r.created_at),
+    pushed: ymd(r.pushed_at),
+    homepage: r.homepage || null,
+    archived: !!r.archived,
+    tags: Array.isArray(tags) ? tags.length : 0,
+    release: release?.tag_name ?? null,
+    url: r.html_url,
+  }];
+}));
+
+const snapshot = {
+  syncedAt: day(new Date()),
+  source: `public GitHub API: ${OWNER}`,
+  repoCount: user.public_repos ?? repoList.length,
+  stars,
+  mergedPRs: mergedSearch.total_count ?? merged.length,
+  openPRs: openSearch.total_count ?? open.length,
+  merged,
+  open,
+  calendar: contributionWeeks(repoList),
+  repos: Object.fromEntries(repoEntries),
+};
+
+writeFileSync(OUT, `${JSON.stringify(snapshot, null, 2)}\n`);
+console.log(`synced ${OWNER}: ${snapshot.repoCount} repos, ${snapshot.mergedPRs} merged PRs, ${snapshot.openPRs} open PRs`);

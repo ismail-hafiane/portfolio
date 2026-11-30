@@ -233,11 +233,11 @@ export function HomeView() {
   // v2 key: resets the count once so exhausted dev counters start over.
   const [newHint, setNewHint] = useState(() => {
     try {
-      let n = Number(localStorage.getItem("deepnar-hint-views-v2") ?? 0);
+      let n = Number(localStorage.getItem("ismail-hint-views-v2") ?? 0);
       if (!hintCountedThisLoad) {
         hintCountedThisLoad = true;
         n += 1;
-        localStorage.setItem("deepnar-hint-views-v2", String(n));
+        localStorage.setItem("ismail-hint-views-v2", String(n));
       }
       return n <= 8;
     } catch { return true; }
@@ -346,6 +346,39 @@ export function OssView() {
     if (!document.activeElement?.closest?.("[aria-label='open source browser']")) return;
     (pane === "repos" ? repoRef : listRef).current?.focus();
   }, [pane]);
+  if (!repos.length) {
+    const publicRepos = Object.keys((gh as { repos?: Record<string, unknown> }).repos ?? {});
+    return (
+      <div className="h-full overflow-auto p-5 text-[12.5px] space-y-3" role="region" aria-label="open source browser">
+        <div ref={listRef} tabIndex={0} aria-label="repositories" data-active="true" className="space-y-3 outline-none"
+          onKeyDown={(e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.key === "h" || e.key === "ArrowLeft") {
+              e.preventDefault(); e.stopPropagation();
+              useShell.getState().navUp(); sound.tick(-1);
+            }
+          }}>
+          <PaneTitle>repositories</PaneTitle>
+          <div className="max-w-2xl space-y-2" style={{ color: "var(--fg-dim)" }}>
+            <p>No upstream pull-request record is published in this portfolio. The shelf is intentionally empty rather than padded with claims.</p>
+            <p>Public repositories are listed below and in ~/oss/repositories.md.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {publicRepos.map((r) => (
+              <a key={r} href={`https://github.com/${r}`} target="_blank" rel="noreferrer"
+                className="px-2.5 py-1.5 border text-[12px]" style={{ borderColor: "var(--border)", color: "var(--accent-soft)" }}>
+                {r.split("/")[1] ?? r} ↗
+              </a>
+            ))}
+          </div>
+          <button className="px-2.5 py-1.5 border text-[12px]" style={{ borderColor: "var(--accent)", color: "var(--accent-soft)" }}
+            onClick={() => { sound.fileOpen(); openFile(`${HOME}/oss/repositories.md`, "markdown"); }}>
+            open ~/oss/repositories.md ↵
+          </button>
+        </div>
+      </div>
+    );
+  }
   const list = prs.filter((p) => p.repo === repo);
   const sel = list[Math.min(idx, list.length - 1)];
   const openSel = (i: number) => {

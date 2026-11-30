@@ -2,8 +2,27 @@
 // resized mouse browser. Complements scripts/test-v3.mjs (desktop canonical).
 // Usage: node scripts/test-touch.mjs  (needs dev on :3001)
 import { chromium } from "playwright-core";
+import { existsSync } from "node:fs";
 
-const BASE = "http://127.0.0.1:3001";
+const BASE = process.env.BASE_URL || "http://127.0.0.1:3001";
+
+function detectChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    process.env.LOCALAPPDATA && `${process.env.LOCALAPPDATA}\\Google\\Chrome\\Application\\chrome.exe`,
+    process.env.PROGRAMFILES && `${process.env.PROGRAMFILES}\\Google\\Chrome\\Application\\chrome.exe`,
+    process.env["PROGRAMFILES(X86)"] && `${process.env["PROGRAMFILES(X86)"]}\\Google\\Chrome\\Application\\chrome.exe`,
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "/opt/google/chrome/chrome",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+  ].filter(Boolean);
+  const found = candidates.find((p) => existsSync(p));
+  if (!found) throw new Error("Chrome not found. Set CHROME_PATH to a Chrome/Chromium executable.");
+  return found;
+}
+
 let pass = 0, fail = 0;
 const check = (name, ok) => {
   if (ok) { pass++; console.log(`PASS ${name}`); }
@@ -28,7 +47,7 @@ async function wide(page) {
   });
 }
 
-const browser = await chromium.launch({ executablePath: "/opt/google/chrome/chrome", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ executablePath: detectChrome(), args: ["--no-sandbox"] });
 
 // ── 1. phone touch context ──────────────────────────────
 {
@@ -116,7 +135,7 @@ const browser = await chromium.launch({ executablePath: "/opt/google/chrome/chro
   const pt = await page.evaluate(() => {
     const cv = document.querySelector('[aria-label="graph canvas"]');
     const r = cv.getBoundingClientRect();
-    const p = window.__signal?.screen("ice");
+    const p = window.__signal?.screen("goinfra");
     return p ? [r.left + p[0], r.top + p[1]] : null;
   });
   check("T13 signal debug handle on touch", Array.isArray(pt));
@@ -126,7 +145,7 @@ const browser = await chromium.launch({ executablePath: "/opt/google/chrome/chro
   }
   const card = await page.evaluate(() => {
     const lists = [...document.querySelectorAll('[aria-label="signal knowledge graph"] button')];
-    return { openBtn: lists.some((b) => /open in workstation|open successor/i.test(b.textContent || "")), sel: document.querySelector('[aria-label="signal knowledge graph"]')?.textContent?.includes("ice") ?? false };
+    return { openBtn: lists.some((b) => /open in workstation|open successor/i.test(b.textContent || "")), sel: document.querySelector('[aria-label="signal knowledge graph"]')?.textContent?.includes("goinfra") ?? false };
   });
   check("T14 tap selects node + Open action", card.openBtn);
   await page.screenshot({ path: "/tmp/t-signal-touch.png" });

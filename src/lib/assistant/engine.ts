@@ -5,8 +5,8 @@ import { profile } from "@/content/profile";
 import { projects, getProject, dirOf } from "@/content/projects";
 import { paper, researchEval } from "@/content/research";
 import { prs, ossNote } from "@/content/oss";
-import { notable } from "@/content/about";
 import { HOME } from "@/vfs/vfs";
+import gh from "@/generated/github.json";
 import { normalize, pick, V, PROFANE } from "./language";
 
 export interface AgentCtx {
@@ -37,29 +37,22 @@ export function tokenize(s: string): string[] {
 }
 
 // entity → aliases. resolution: exact alias ⊂ raw, else fuzzy token overlap.
+// Every entity resolves to a real VFS shelf — no invented projects or papers.
 const ENTITIES: { id: string; aliases: string[] }[] = [
-  { id: "ice", aliases: ["ice", "infinite context engine", "memory", "long-term memory", "long term memory", "memory project", "conversation memory", "memory layer", "memory architecture"] },
-  { id: "presentation-forge", aliases: ["presentation forge", "forge", "slides", "pptx", "deck", "presentation"] },
-  { id: "timetable-generator", aliases: ["timetable", "scheduling", "scheduler"] },
-  { id: "prompt-routing-classifier", aliases: ["prompt routing", "routing classifier", "classifier", "router"] },
-  { id: "nexus", aliases: ["nexus", "fraud", "fraud detection", "transactions"] },
-  { id: "civicresolve", aliases: ["civicresolve", "civic", "sih", "dipex", "civeserve"] },
-  { id: "rapidrail", aliases: ["rapidrail", "rail", "train", "ticketing"] },
-  { id: "iis-mini", aliases: ["iis", "iis-mini"] },
-  { id: "notable", aliases: ["notable", "accomplishments", "achievements", "awards", "competitions", "competition", "hackathon", "hackathons", "trophy", "certificates", "certificate", "certifications", "credentials"] },
-  { id: "skills", aliases: ["skills", "skill", "tech stack", "technologies", "tools", "languages", "toolchain"] },
-  { id: "education", aliases: ["education", "college", "degree", "university", "cgpa", "gpa", "studying", "school", "tcet", "graduation", "coursework"] },
-  { id: "experience", aliases: ["experience", "internship", "internships", "work experience", "cyberpeace", "deloitte", "forage", "research cell", "csi", "nep sarthi", "iste", "organizations", "leadership"] },
+  { id: "goinfra", aliases: ["goinfra", "go infra", "go web server", "nginx", "prometheus", "grafana"] },
+  { id: "sysadmin", aliases: ["sysadmin", "sysadmin-infra-project", "automated infrastructure", "ansible", "zabbix", "azure", "monitoring stack"] },
+  { id: "workstation", aliases: ["workstation", "portfolio site", "this site", "this portfolio", "ismail workstation"] },
+  { id: "learning", aliases: ["learning", "learning log", "notes", "rhcsa", "devops", "research", "publication", "paper", "manuscript", "arxiv"] },
+  { id: "homelab", aliases: ["homelab", "home lab", "labs", "lab practice"] },
+  { id: "notable", aliases: ["notable", "record", "history", "roles", "achievements", "awards", "certificates", "certifications", "credentials"] },
+  { id: "skills", aliases: ["skills", "skill", "tech stack", "technologies", "tools", "toolchain"] },
+  { id: "education", aliases: ["education", "college", "degree", "school", "ofppt", "estem", "bac+2", "licence", "studying", "study"] },
+  { id: "experience", aliases: ["experience", "internship", "worked", "zen networks", "zen", "elavi", "noc", "incident", "cloud support"] },
   { id: "github", aliases: ["github", "github profile", "stars", "repositories", "repos"] },
-  { id: "deepnar-workstation", aliases: ["workstation", "portfolio site", "this site", "this portfolio"] },
-  { id: "orien-config", aliases: ["orien-config", "orien", "dotfiles", "chezmoi", "hyprland", "linux", "linux setup", "arch", "workstation config"] },
-  { id: "research", aliases: ["lsrep", "paper", "arxiv", "research", "publication", "manuscript"] },
   { id: "oss", aliases: ["oss", "open source", "opensource", "contributions", "prs", "pull requests", "upstream", "merged"] },
-  { id: "mne", aliases: ["mne", "mne-python", "sklearn"] },
   { id: "resume", aliases: ["resume", "cv"] },
   { id: "contact", aliases: ["contact", "email", "hire", "reach", "linkedin"] },
-  { id: "about", aliases: ["deepesh", "deepnar", "yourself", "who"] },
-  { id: "practice", aliases: ["practice", "small", "experiments", "learning builds"] },
+  { id: "about", aliases: ["ismail", "ismail hafiane", "yourself", "who"] },
 ];
 
 function levenshtein(a: string, b: string): number {
@@ -74,8 +67,7 @@ function levenshtein(a: string, b: string): number {
   return d[m][n];
 }
 
-/** fuzzy tolerance scales with token length — short tokens get d≤1
-    ("where" must never match "hire") */
+/** fuzzy tolerance scales with token length — short tokens get d≤1 */
 function fuzzyLimit(t: string): number {
   return t.length >= 6 ? 2 : 1;
 }
@@ -87,7 +79,6 @@ function detectEntity(raw: string, tokens: string[], ctx: AgentCtx): { id: strin
       if (a.includes(" ") ? r.includes(a) : tokens.includes(a)) return { id: e.id, trace: `entity ${e.id} via alias “${a}”` };
     }
   }
-  // fuzzy: best alias within scaled edit distance on single tokens
   let best: { id: string; alias: string; d: number } | null = null;
   for (const t of tokens) {
     if (t.length < 4) continue;
@@ -100,18 +91,15 @@ function detectEntity(raw: string, tokens: string[], ctx: AgentCtx): { id: strin
       }
   }
   if (best) return { id: best.id, trace: `entity ${best.id} via fuzzy “${best.alias}” (d=${best.d})` };
-  // follow-up reference: it / that / the paper / his stack
-  if (/^(it|that|this)\b/.test(r) || /\b(it|that one|the paper|his stack|this project|this repo|here)\b/.test(r)) {
+  if (/^(it|that|this)\b/.test(r) || /\b(it|that|this one|that one|the notes|his stack|this project|this repo|here)\b/.test(r)) {
     if (ctx.lastEntity) return { id: ctx.lastEntity, trace: `entity ${ctx.lastEntity} via conversation context` };
   }
-  // inherit short follow-ups like “what stack does it use?”
-  if (ctx.lastEntity && tokens.length <= 5 && /stack|result|why|built|tech|eval|paper|role/.test(r))
+  if (ctx.lastEntity && tokens.length <= 5 && /stack|result|why|built|tech|notes|role/.test(r))
     return { id: ctx.lastEntity, trace: `entity ${ctx.lastEntity} via short follow-up` };
   return { id: null, trace: "no entity matched" };
 }
 
-/** all entities mentioned, in order — exact AND fuzzy (same tolerance as
-    detectEntity), so intent fallbacks see what entity resolution saw */
+/** all entities mentioned, in order — exact AND fuzzy */
 function detectAllEntities(raw: string, tokens: string[]): string[] {
   const r = raw.toLowerCase();
   const found: { id: string; at: number }[] = [];
@@ -145,20 +133,15 @@ type Intent =
   | "compare" | "education" | "experience" | "competitions" | "skills" | "download" | "location" | "github" | "hostile";
 
 function detectIntent(r: string, tokens: string[], hasEntity: boolean, allEntities: string[], ctx: AgentCtx): Intent {
-  // single words match whole tokens (regex \b on raw text, so STOP-stripped
-  // words like "why"/"show"/"do" still count) without firing inside longer
-  // words ("cat" must not match "publications"); multi-word phrases match substrings.
   const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const has = (...ws: string[]) => ws.some((w) => (w.includes(" ") ? r.includes(w) : new RegExp(`\\b${esc(w)}\\b`).test(r)));
-  // greetings — stretched slang already collapsed by normalize()
   if (/^(hi|hey|hello|yo|sup|howdy|namaste|morning|evening|afternoon)\b/.test(r) || /\bgood (morning|evening|afternoon)\b/.test(r) || /^what is up$/.test(r) || ["hi", "hey", "hello", "yo", "sup", "morning", "evening", "afternoon"].includes(r)) return "greeting";
   if (/^(thanks|thank you|thx|ty|dhanyavad|shukriya)\b/.test(r)) return "thanks";
   if (/^(bye|goodbye|see you|later|alvida|chalta hu|good ?night)\b/.test(r)) return "goodbye";
   if (/\b(cool|nice|awesome|great|neat|sweet|mast|badhiya)\b/.test(r) && tokens.length <= 3) return "praise";
-  // compare needs two entities (or entity + conversation memory)
   if (/\b(vs|versus|compare|comparison|difference between|differ|better|relation between|how related|how.*related|connected)\b/.test(r)) return "compare";
   if (has("who are you", "who-are") || (has("who") && !hasEntity)) return "whoami-agent";
-  if (has("who is", "who-is") || has("deepesh", "deepnar", "yourself", "about you", "introduce", "about him") || r === "about") return "whois";
+  if (has("who is", "who-is") || has("ismail", "yourself", "about you", "introduce", "about him") || r === "about") return "whois";
   if (has("are you", "real ai", "llm", "chatgpt", "model", "gpt", "bot", "robot")) return "are-you-ai";
   if (has("how do you work", "how-work", "how work") || (has("how") && has("work"))) return "how-work";
   if (has("help") || r.includes("what can you")) return "help";
@@ -166,40 +149,33 @@ function detectIntent(r: string, tokens: string[], hasEntity: boolean, allEntiti
   if (has("where am i", "current location", "current file", "this file", "this folder", "this directory", "what am i", "looking at") || (r.includes("what is this") && ctx.cwd !== HOME)) return "location";
   if (has("show me around", "tour", "where should i start", "where start", "start")) return "tour";
   if (has("interesting", "cool stuff", "worth")) return "interesting";
-  if (has("what is this", "this website", "this site", "what is deepnar", "look like linux", "why linux", "looks like")) return "whatis-site";
+  if (has("what is this", "this website", "this site", "what is ismail", "look like linux", "why linux", "looks like")) return "whatis-site";
   if (/open source|opensource/.test(r)) return "oss";
-  // "where did he study / where has he worked" are background questions, not navigation
-  const backgroundWhere = /\bwhere (did|has|does)\b/.test(r) && !/terminal|paper|research|resume|\bcv\b|contact|github/.test(r);
+  const backgroundWhere = /\bwhere (did|has|does)\b/.test(r) && !/terminal|notes|learning|resume|\bcv\b|contact|github/.test(r);
   if ((has("open", "show", "take me", "go to", "navigate") || (/\b(open|launch|start|bring up|where)\b/.test(r) && !backgroundWhere)) && !/projects|portfolio/.test(r)) {
     if (has("terminal", "shell", "console")) return "terminal";
-    if (has("paper") || has("research")) return "research";
+    if (has("notes", "learning", "research")) return "research";
     return "open";
   }
   if (has("download", "downloading", "get the", "save the")) return "download";
   if (has("dark mode", "light mode", "theme")) return "theme";
-  if (has("pet", "creature", "companion", "hide pet", "pry", "cat")) return "pet";
-  if (has("education", "college", "degree", "university", "cgpa", "studying", "study", "studied", "coursework", "graduate", "masters") && !/case study/.test(r)) return "education";
-  if (has("experience", "internship", "internships", "worked", "cyberpeace", "deloitte", "forage", "research cell", "leadership", "organizations", "worked at") || /\bwhere has he\b/.test(r)) return "experience";
-  if (has("competition", "competitions", "hackathon", "hackathons", "sih", "dipex", "multicon", "won", "win", "finalist", "prize", "award", "awards")) {
-    // project-specific event questions stay on the project; general ones go to the record
-    if (allEntities.includes("civicresolve") && allEntities.length === 1 && /civicresolve|civic|civeserve/.test(r)) return "project";
-    return "competitions";
-  }
-  if (has("skills", "skill") || (allEntities.includes("skills") && !allEntities.some((e) => getProject(e)))) return "skills";
+  if (has("pet", "creature", "companion", "hide pet", "cat")) return "pet";
+  if (has("education", "college", "degree", "school", "ofppt", "estem", "studying", "study", "studied", "coursework", "graduate", "masters") && !/case study/.test(r)) return "education";
+  if (has("experience", "internship", "internships", "worked", "zen networks", "elavi", "noc", "leadership", "organizations", "worked at") || /\bwhere has he\b/.test(r)) return "experience";
+  if (has("competition", "competitions", "hackathon", "hackathons", "won", "win", "finalist", "prize", "award", "awards", "certificate", "certificates")) return "competitions";
+  if (has("skills", "skill")) return "skills";
   if (has("github") && !has("oss", "opensource", "contribution", "merged", "upstream")) return "github";
   if (has("why", "motivation", "reason", "purpose") && (has("built", "build", "make", "exist") || hasEntity)) return "why";
   if (has("stack", "tech", "technologies", "language", "framework", "built with", "built-with", "using", "use")) return "stack";
-  if (has("result", "results", "metric", "metrics", "evaluation", "eval", "f1", "auc", "score", "scores", "numbers", "accuracy")) return "results";
-  if (has("paper", "arxiv", "lsrep", "research", "publication", "study")) return "research";
-  if (has("mne", "modeldock", "graphiti", "semantic-router", "openverifiable", "archi", "architecture", "civicresolve pr", "pr #")) return "oss-detail";
+  if (has("result", "results", "metric", "metrics", "evaluation", "eval", "score", "scores", "numbers", "accuracy")) return "results";
+  if (has("paper", "arxiv", "learning", "research", "publication", "study", "notes")) return "research";
   if (has("oss", "opensource", "contribution", "contributions", "prs", "upstream", "merged", "open source")) return "oss";
   if (has("contact", "email", "hire", "reach", "linkedin")) return "contact";
   if (has("resume", "cv")) return "resume";
   if (has("python") && has("use", "using", "projects")) return "ml-list";
-  if (has("certificate", "certificates", "certifications", "credentials") || allEntities.includes("notable")) return "competitions";
-  if (has("project", "projects", "work", "built", "portfolio", "best", "ml")) return "projects-list";
-  // entity-kind fallback: a bare recognized entity routes to its shelf
-  if (allEntities.includes("research")) return "research";
+  if (allEntities.includes("notable")) return "competitions";
+  if (has("project", "projects", "work", "built", "portfolio", "best", "systems", "cloud")) return "projects-list";
+  if (allEntities.includes("learning") || allEntities.includes("homelab")) return "research";
   if (allEntities.includes("oss")) return "oss";
   if (allEntities.includes("contact")) return "contact";
   if (allEntities.includes("github")) return "github";
@@ -213,26 +189,33 @@ function detectIntent(r: string, tokens: string[], hasEntity: boolean, allEntiti
 const pathFor = (entity: string): string | null => {
   const p = getProject(entity);
   if (p) return `${dirOf(p)}/README.md`;
-  if (entity === "research") return `${HOME}/research/lsrep-ice/README.md`;
+  if (entity === "learning") return `${HOME}/research/learning/README.md`;
+  if (entity === "homelab") return `${HOME}/research/homelab/README.md`;
   if (entity === "oss") return `${HOME}/oss/repositories.md`;
   if (entity === "about") return `${HOME}/about/README.md`;
   if (entity === "notable" || entity === "education" || entity === "experience") return `${HOME}/about/notable.md`;
   if (entity === "skills") return `${HOME}/about/README.md`;
   if (entity === "contact" || entity === "github") return `${HOME}/contact.json`;
-  if (entity === "resume") return `${HOME}/about/notable.md`;
+  if (entity === "resume") return `${HOME}/about/resume.pdf`;
   return null;
 };
 
 export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
   const norm = normalize(rawInput.trim());
-  const input = norm.text;
   const r = norm.text;
-  const tokens = tokenize(input);
+  const tokens = tokenize(r);
   const allEntities = detectAllEntities(r, tokens);
   const { id: entity, trace: entityTrace } = detectEntity(r, tokens, ctx);
   let intent = detectIntent(r, tokens, !!entity, allEntities, ctx);
-  // pure hostility with no recognizable request → calm pool, no lecture.
-  // (profanity seasoning a REAL request was already stripped from tokens.)
+  // Navigation verbs win over identity/entity chatter ("open ismail workstation", "open it").
+  const navigational = /^(open|show me|take me(?: to)?|go to|navigate|launch|where is)\b/.test(r);
+  const explicitSpecial = /\b(resume|cv|terminal|shell|console|notes|learning|research|open source|opensource)\b/.test(r);
+  if (navigational && entity && entity !== "about" && !explicitSpecial) {
+    if (/\b(terminal|shell|console)\b/.test(r)) intent = "terminal";
+    else if (/\b(notes|learning|research)\b/.test(r)) intent = "research";
+    else intent = "open";
+  }
+  if (navigational && /\b(it|that|this)\b/.test(r) && ctx.lastEntity && !explicitSpecial) intent = "open";
   const SMALLTALK_ONLY = new Set(["unknown", "greeting", "praise", "whatis-site", "whoami-agent", "tour", "help"]);
   if (norm.hostileWords && (intent === "unknown" || (!entity && SMALLTALK_ONLY.has(intent)))) intent = "hostile";
   const trace = [entityTrace, `intent ${intent}`, norm.casual ? "profanity stripped, request routed" : "clean"];
@@ -241,23 +224,23 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
   const small = (body: string[], actions: AgentAction[] = []): AgentAnswer =>
     ({ intent, entity, smalltalk: true, body, sources: [], actions, trace });
 
-  const projectsListAnswer = (): AgentAnswer => {
-    const main = projects.filter((p) => p.kind !== "practice");
-    return {
-      intent, entity, smalltalk: false,
-      body: ["the main story is small on purpose:", ...main.map((p) => `· ${p.slug} — ${p.blurb}`), "plus a practice shelf: micrograd, gradient-descent, wine-quality, titanic, DS-Practice and more — one-liners under ~/projects/practice."],
-      sources: [`${HOME}/projects`],
-      actions: [{ label: "browse projects", run: "open projects" }],
-      trace,
-    };
-  };
+  const projectsListAnswer = (): AgentAnswer => ({
+    intent, entity, smalltalk: false,
+    body: [
+      "three things are indexed here:",
+      ...projects.map((p) => `· ${p.slug} — ${p.blurb}`),
+      "plus ~/research/learning and ~/research/homelab for notes. no invented products or papers.",
+    ],
+    sources: [`${HOME}/projects`],
+    actions: [{ label: "browse projects", run: "open projects" }],
+    trace,
+  });
 
   switch (intent) {
     case "hostile": {
-      const pool = norm.hinglish && Math.random() < 0.5 ? V.hostileHi : V.hostile;
-      const [line] = pick(pool);
-      return small([line, "projects, research, background — or ask me to open something."], [
-        { label: "ICE", run: "open ice" }, { label: "tour", run: "tour" },
+      const [line] = pick(norm.hinglish && Math.random() < 0.5 ? V.hostileHi : V.hostile);
+      return small([line, "projects, notes, background — or ask me to open something."], [
+        { label: "goinfra", run: "open goinfra" }, { label: "tour", run: "tour" },
       ]);
     }
     case "greeting":
@@ -265,7 +248,7 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
     case "thanks":
       return small([pick(V.thanks)]);
     case "praise":
-      return small(["thanks — Deepesh built the thing, I just index it. want the tour?"], [{ label: "tour", run: "tour" }]);
+      return small(["thanks — Ismail built the place, I just index it. want the tour?"], [{ label: "tour", run: "tour" }]);
     case "goodbye":
       return small([pick(V.farewell)]);
     case "whoami-agent": {
@@ -275,7 +258,7 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
     case "are-you-ai":
       return small([
         "Not in the way you mean. I'm a classical expert system: token matching, synonyms, fuzzy lookup, conversation context — over a structured index of this portfolio.",
-        "I understand the shape of Deepesh's work. I don't generate anything.",
+        "I understand the shape of Ismail's verified work. I don't generate anything.",
       ]);
     case "how-work":
       return small([
@@ -286,44 +269,51 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
     case "capabilities":
       return small([
         "I can:",
-        "· explain any project, paper, or upstream contribution",
+        "· explain the projects, learning notes and work history",
         "· answer follow-ups — “what stack does it use?” remembers what “it” is",
         "· open things, show evidence, switch theme, summon the terminal",
-        "try: “open ICE” · “show me the paper” · “what are the certificates?”",
+        "try: “open goinfra” · “what is he learning?” · “what skills are on record?”",
       ], [
-        { label: "open ICE", run: "open ice" },
-        { label: "research", run: "show me the paper" },
-        { label: "OSS", run: "what got merged upstream?" },
+        { label: "goinfra", run: "open goinfra" },
+        { label: "learning", run: "show me the notes" },
+        { label: "OSS", run: "open oss" },
       ]);
     case "tour":
       return small([
-        "start at ~/projects/ice — it's the main story. then ~/research/lsrep-ice for the paper, ~/oss for upstream work, ~/about for the human.",
+        "start at ~/projects/goinfra — the production-shaped web stack. then ~/projects/sysadmin-infra-project for Ansible/Zabbix, ~/research/learning for the notes, and ~/about for the human.",
         "everything opens with double-click or Enter; `:` jumps to the terminal.",
       ], [
-        { label: "ICE", run: "open ice" },
-        { label: "paper", run: "show me the paper" },
-        { label: "OSS", run: "open oss" },
+        { label: "GoInfra", run: "open goinfra" },
+        { label: "learning", run: "open learning" },
+        { label: "about", run: "open about" },
       ]);
     case "interesting":
       return small([
-        "most visitors go: ICE (local-first memory) → the LSREP paper → the MNE-Python merge → the pet. in that order, roughly.",
-      ], [{ label: "start: ICE", run: "open ice" }]);
+        "most visitors go: GoInfra → the Ansible/Zabbix deployment → the homelab notes → the pet. in that order, roughly.",
+      ], [{ label: "start: GoInfra", run: "open goinfra" }]);
     case "whatis-site":
       return small([
-        "this is Deepesh Sonar's portfolio, disguised as his Linux workstation: a real file tree, real terminal sessions, a paper, upstream merges, and a creature that lives in the statusline.",
+        "this is Ismail Hafiane's portfolio, disguised as his Linux workstation: a real file tree, terminal sessions, learning notes, and a creature that lives in the statusline.",
         "you're a guest. it's read-only. nothing here can break.",
       ]);
-    case "whois":
+    case "whois": {
+      const degree = `${profile.education.school} — ${profile.education.degree} (${profile.education.expected}).`;
       return small([
         `${profile.name} (${profile.handle}) — ${profile.tagline}`,
         ...profile.aboutLong.slice(0, 2),
-        `${profile.education.degree}, ${profile.education.school} — expected ${profile.education.expected} · CGPA ${profile.education.cgpa}.`,
-        "more of the human: ~/about/README.md — record with evidence: ~/about/notable.md.",
-      ], [{ label: "about file", run: "open about" }, { label: "contact", run: "how can I contact Deepesh?" }]);
+        degree,
+        "more of the human: ~/about/README.md — dated roles and education: ~/about/notable.md.",
+      ], [{ label: "about file", run: "open about" }, { label: "contact", run: "how can I contact Ismail?" }]);
+    }
     case "contact":
       return {
         intent, entity, smalltalk: false,
-        body: ["direct lines — the panel has copy buttons:", `github: ${profile.links.github}`, `linkedin: ${profile.links.linkedin}`, "email: 18deepnar@gmail.com", `x: ${profile.links.x}`, `orcid: ${profile.links.orcid}`],
+        body: [
+          "direct lines — the panel has copy buttons:",
+          `github: ${profile.links.github}`,
+          `linkedin: ${profile.links.linkedin}`,
+          `email: ${profile.links.email.replace(/^mailto:/, "")}`,
+        ],
         sources: [`${HOME}/contact.json`],
         actions: [{ label: "open contact", run: "contact" }],
         trace,
@@ -331,7 +321,7 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
     case "resume":
       return {
         intent, entity, smalltalk: false,
-        body: ["the CV is at ~/about/resume.pdf — plus the full record around it:", "background + education: ~/about/README.md · competitions, orgs, every certificate with evidence: ~/about/notable.md."],
+        body: ["the CV is at ~/about/resume.pdf — plus the dated record around it:", "background + education: ~/about/README.md · roles and education: ~/about/notable.md."],
         sources: [`${HOME}/about/resume.pdf`, `${HOME}/about/notable.md`],
         actions: [{ label: "open resume", run: "open resume" }, { label: "open notable", run: "open notable" }, { label: "about", run: "open about" }],
         trace,
@@ -347,19 +337,19 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
     case "terminal":
       return small(["terminal opening in the right dock — each tab keeps its own cwd and history."], [{ label: "open terminal", run: "terminal" }]);
     case "compare": {
-      const cands = allEntities.filter((e) => getProject(e) || e === "research" || e === "oss");
+      const cands = allEntities.filter((e) => getProject(e) || ["learning", "homelab", "oss"].includes(e));
       const pair = [...cands];
-      if (pair.length === 1 && ctx.lastEntity && ctx.lastEntity !== pair[0]
-        && (getProject(ctx.lastEntity) || ["research", "oss"].includes(ctx.lastEntity))) pair.unshift(ctx.lastEntity);
+      if (pair.length === 1 && ctx.lastEntity && ctx.lastEntity !== pair[0] && (getProject(ctx.lastEntity) || ["learning", "homelab", "oss"].includes(ctx.lastEntity))) pair.unshift(ctx.lastEntity);
       if (pair.length < 2) {
-        const sug = entity ? ` I have “${entity}” — name a second thing to compare it with.` : " name two projects and I'll lay them side by side.";
-        return small([`compare what with what?${sug}`, "try “ICE vs timetable-generator” or “how is LSREP related to ICE?”"]);
+        const sug = entity ? ` I have “${entity}” — name a second thing to compare it with.` : " name two things and I'll lay them side by side.";
+        return small([`compare what with what?${sug}`, "try “goinfra vs sysadmin-infra-project” or “how is homelab related to learning?”"]);
       }
       const describe = (id: string): string => {
         const p = getProject(id);
-        if (p) return `· ${p.name} (${p.domain}${p.modifier ? ` · ${p.modifier}` : ""}) — ${p.blurb}`;
-        if (id === "research") return `· LSREP — ${paper.title}`;
-        return `· upstream OSS — ${ossNote}`;
+        if (p) return `· ${p.name} (${p.domain}) — ${p.blurb}`;
+        if (id === "learning") return `· learning notes — ${paper.title}`;
+        if (id === "homelab") return `· homelab notes — ${pixelLabel()}`;
+        return `· public repositories — ${ossNote}`;
       };
       const [a, b] = pair;
       const pa = getProject(a), pb = getProject(b);
@@ -369,8 +359,8 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
         body: [
           `${a} × ${b} — both indexed, here's the honest shape:`,
           describe(a), describe(b),
-          shared.length ? `shared ground: ${shared.join(" · ")}.` : "different stacks, different problems — the overlap is Deepesh, not the tech.",
-          "numbers live in each project's evidence section, not here.",
+          shared.length ? `shared ground: ${shared.join(" · ")}.` : "different stacks, different problems — the overlap is Ismail, not the tech.",
+          "evidence lives in each project's README, not here.",
         ],
         sources: [pathFor(a), pathFor(b)].filter((s): s is string => !!s),
         actions: [{ label: `open ${a}`, run: `open ${a}` }, { label: `open ${b}`, run: `open ${b}` }],
@@ -381,11 +371,12 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
       return {
         intent, entity: "education", smalltalk: false,
         body: [
-          `B.E. computer engineering, TCET Mumbai — expected 2028 · CGPA ${profile.education.cgpa}.`,
-          "coursework leans math + systems: discrete structures, data structures, algorithms, operating systems, networks, databases.",
-          "preparing for graduate study; open to research and startup internships.",
+          "education on record:",
+          "· Bac+2 Digital Infrastructure, Systems & Networks — OFPPT Settat (2023–2025).",
+          "· Licence in Computer Systems & Networks Engineering — ESTEM (2025–Now).",
+          "· RHCSA and DevOps fundamentals are current self-study, not a completed credential.",
         ],
-        sources: [`${HOME}/about/README.md`],
+        sources: [`${HOME}/about/README.md`, `${HOME}/about/notable.md`],
         actions: [{ label: "about file", run: "open about" }, { label: "notable", run: "open notable" }],
         trace,
       };
@@ -393,11 +384,10 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
       return {
         intent, entity: "experience", smalltalk: false,
         body: [
-          "experience + organizations, compressed:",
-          "· cyberpeace foundation — internship trainee, jan 2025 (remote): security awareness, OSINT, cyber law/policy",
-          "· deloitte data-analytics simulation (forage), jun 2025",
-          "· research cell (TCET) technical team · CSI creative committee (119 hrs) · NEP sarthi + magazine editorial · ISTE member",
-          "full record with dates lives in notable.md.",
+          "work history on record:",
+          "· Zen Networks Inc. — NOC Analyst N1 (2025-Nov): monitoring and incident management across AWS, OCI and Outscale.",
+          "· ELAVI — IT Technician internship (2025-Jul): N1 user support and LAN/Wi-Fi incidents.",
+          "full dated record lives in notable.md.",
         ],
         sources: [`${HOME}/about/notable.md`],
         actions: [{ label: "open record", run: "open notable" }],
@@ -407,28 +397,24 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
       return {
         intent, entity: "notable", smalltalk: false,
         body: [
-          "competitions + presentations on record:",
-          "· DIPEX 2026 — state-final exhibitor (civeserve working model, team of six) — certificate viewable in the record",
-          "· SIH 2025 — past two institute rounds (civic-reporting platform, team of six)",
-          "· pixel over paper — multicon 2024, top-25 live presentation (led team of four)",
-          "· github achievement badges (quickdraw, YOLO, galaxy brain, pull shark ×2, pair extraordinaire) are on home",
+          "no competition, publication or certificate claim is invented in this workstation.",
+          "the notable file contains only dated roles and education from the existing portfolio.",
         ],
         sources: [`${HOME}/about/notable.md`],
-        actions: [{ label: "open record", run: "open notable" }, { label: "civicresolve", run: "open civicresolve" }],
+        actions: [{ label: "open record", run: "open notable" }],
         trace,
       };
     case "skills":
       return {
         intent, entity: "skills", smalltalk: false,
         body: [
-          "no percentage bars — every tool points at proof:",
-          "· ML/NLP (python, pytorch, embeddings, RAG, eval) → ice, prompt-routing-classifier",
-          "· data/backend (fastapi, postgres+pgvector, docker) → ice, timetable-generator",
-          "· algorithms/systems (OR-tools CP-SAT, graphs, linux) → timetable-generator, DS-Practice",
-          "· tooling (typescript, next.js, chezmoi, hyprland) → this workstation, orien-config",
+          "no percentage bars — every tool points at the work:",
+          `· monitoring & operations: ${profile.stack.slice(0, 3).join(" · ")} · 24/7 NOC shift work`,
+          `· cloud & infrastructure: ${profile.stack.slice(3, 7).join(" · ")}`,
+          `· automation & tooling: ${profile.stack.slice(7).join(" · ")}`,
         ],
-        sources: [`${HOME}/about/README.md`, `${HOME}/projects/ice/README.md`],
-        actions: [{ label: "open ICE", run: "open ice" }],
+        sources: [`${HOME}/about/README.md`, `${dirOf(projects[0])}/README.md`],
+        actions: [{ label: "open GoInfra", run: "open goinfra" }],
         trace,
       };
     case "download":
@@ -440,7 +426,7 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
           actions: [{ label: "open resume", run: "open resume" }],
           trace,
         };
-      return small([`download what? certificates live under ~/about/evidence — say which one (dipex, EGD sheets, course certs).`], [{ label: "notable", run: "open notable" }]);
+      return small(["download what? the only document here is the CV at ~/about/resume.pdf."], [{ label: "notable", run: "open notable" }]);
     case "location": {
       const cwd = ctx.cwd;
       const proj = projects.find((p) => cwd === dirOf(p) || cwd.startsWith(dirOf(p) + "/"));
@@ -454,75 +440,72 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
         };
       return small([`you're at ${cwd.replace(HOME, "~")} — ${cwd === HOME ? "the workstation root. projects/, research/, oss/, about/ live here." : "browse with the file tree, or ask me to open something specific."} try “where should I start?”`]);
     }
-    case "github":
+    case "github": {
+      const g = gh as { repoCount: number; stars: { stars: number }[] };
       return {
         intent, entity: "github", smalltalk: false,
-        body: [`github.com/Deepnar — 34 repos, merged upstream work, full history visualized on home.`, "merged PRs live under ~/oss; the human behind the commits under ~/about."],
+        body: [
+          `github.com/${profile.handle} — ${g.repoCount} public repos, ${g.stars.length} with stars.`,
+          "no merged upstream PRs are published here; public repos are indexed under ~/oss.",
+        ],
         sources: [`${HOME}/oss/repositories.md`, `${HOME}/contact.json`],
         actions: [{ label: "open OSS", run: "open oss" }],
         trace,
       };
+    }
     case "open": {
       if (!entity)
-        return small(["open what? try “open ICE”, “open the paper”, or “open oss”."],
-        );
+        return small(["open what? try “open goinfra”, “open the notes”, or “open oss”."]);
       if (entity === "notable") {
-        // explicit "open" → the file; vaguer "show me achievements" → the summary
         if (/\bopen\b/.test(r))
-          return { intent, entity, smalltalk: false, body: ["opening the record — competitions, orgs, credentials."], sources: [`${HOME}/about/notable.md`], actions: [{ label: "open notable", run: "open notable" }], trace };
+          return { intent, entity, smalltalk: false, body: ["opening the dated record — roles and education."], sources: [`${HOME}/about/notable.md`], actions: [{ label: "open notable", run: "open notable" }], trace };
         return answer("competitions", ctx);
       }
-      if (entity === "contact") return answer("contact", ctx);
-      if (entity === "resume") return answer("resume", ctx);
-      if (entity === "github") return answer("github", ctx);
+      // "open resume" / "open contact" are navigation, not a request for contact copy.
       const p = src ? [`opening ${src.replace(HOME, "~")}`] : ["opening."];
       return { intent, entity, smalltalk: false, body: p, sources: src ? [src] : [], actions: src ? [{ label: `open ${entity}`, run: `open ${entity}` }] : [], trace };
     }
     case "research":
       return {
-        intent, entity: "research", smalltalk: false,
+        intent, entity: "learning", smalltalk: false,
         body: [
-          "one body of work, two halves: LSREP (the protocol) + ICE v2 (the audited architecture).",
+          "there is no published paper in this portfolio — the research lane is honest learning notes.",
           paper.title,
-          `${paper.venue} · arXiv:${paper.id}`,
-          paper.note,
-          `eval: ${researchEval.metrics.map((m) => `${m.label} ${m.value}`).join(" · ")} — with candid failure cases.`,
+          `${paper.venue} · ${paper.note}`,
+          `evaluation log: ${researchEval.metrics.map((m) => `${m.label} ${m.value}`).join(" · ")}`,
         ],
-        sources: [`${HOME}/research/lsrep-ice/README.md`, `${HOME}/research/lsrep-ice/details/evaluation.log`],
-        actions: [{ label: "open paper", run: "open research" }, { label: "arXiv ↗", run: "arxiv" }],
+        sources: [`${HOME}/research/learning/README.md`, `${HOME}/research/learning/details/evaluation.log`],
+        actions: [{ label: "open notes", run: "open learning" }, { label: "homelab", run: "open homelab" }],
         trace,
       };
     case "results": {
-      if (entity && entity !== "research") {
+      if (entity && entity !== "learning" && entity !== "homelab") {
         const p = getProject(entity);
         if (p && p.evidence.length)
           return { intent, entity, smalltalk: false, body: [`${p.name} — evidence:`, ...p.evidence.map((e) => `· ${e}`)], sources: src ? [src] : [], actions: src ? [{ label: `open ${p.slug}`, run: `open ${p.slug}` }] : [], trace };
       }
       return {
-        intent, entity: "research", smalltalk: false,
+        intent, entity: "learning", smalltalk: false,
         body: [
-          "ICE v2 (frozen snapshot): 1,985 turns · 219 probes · 1,211 observations · 52 checkpoints.",
-          "reported with failure cases — settings where ICE trails pure vector-RAG are in the manuscript.",
-          "classifier that started it: topic F1 0.68 / intent F1 0.56 on 5,100 prompts, CPU-only.",
+          "no benchmark numbers are claimed here.",
+          "GoInfra and the Ansible/Zabbix deployment have concrete architecture evidence in their READMEs.",
+          "the learning log records direction, not fabricated evaluation scores.",
         ],
-        sources: [`${HOME}/research/lsrep-ice/details/evaluation.log`, `${HOME}/projects/prompt-routing-classifier/details/evaluation.log`],
-        actions: [{ label: "open eval log", run: "open research" }],
+        sources: [`${HOME}/research/learning/details/evaluation.log`, `${dirOf(projects[0])}/README.md`],
+        actions: [{ label: "open eval log", run: "open learning" }],
         trace,
       };
     }
-    case "oss": {
-      const merged = prs.filter((p) => p.state === "merged");
-      const open = prs.filter((p) => p.state === "open");
+    case "oss":
       return {
         intent, entity: "oss", smalltalk: false,
-        body: [ossNote, "merged:", ...merged.map((p) => `· ${p.repo}: ${p.title}`), "open:", ...open.map((p) => `· ${p.repo}: ${p.title}`)],
+        body: [ossNote, "public repos:", ...projects.map((p) => `· ${p.repo}`)],
         sources: [`${HOME}/oss/repositories.md`],
         actions: [{ label: "open OSS", run: "open oss" }],
         trace,
       };
-    }
     case "oss-detail": {
-      const hit = prs.find((p) => r.includes(p.repo.split("/")[1].toLowerCase()) || tokens.some((t) => p.title.toLowerCase().includes(t) && t.length > 4));
+      const hit = prs.find((p) => r.includes(p.repo.split("/")[1].toLowerCase()));
       if (hit)
         return {
           intent, entity: "oss", smalltalk: false,
@@ -538,40 +521,37 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
         const p = getProject(entity)!;
         return { intent, entity, smalltalk: false, body: [`${p.name} stack: ${p.stack.join(" · ")}`, `status: ${p.status}`], sources: src ? [src] : [], actions: [], trace };
       }
-      if (/python/.test(r))
-        return {
-          intent, entity, smalltalk: false,
-          body: ["Python shows up where the work is ML-shaped:", "· ICE (FastAPI, PyTorch, pgvector) — the memory layer", "· NEXUS heads (XGBoost, scikit-learn) — fraud models", "· prompt-routing-classifier (sentence-transformers, sklearn) — the router", "· IIS-mini Person-1 lane — classical baselines"],
-          sources: [`${HOME}/projects/ice/README.md`, `${HOME}/projects/collaborations/nexus/README.md`],
-          actions: [{ label: "open ICE", run: "open ice" }],
-          trace,
-        };
       return {
         intent, entity, smalltalk: false,
-        body: ["no percentage bars — every tool points at proof:", "· ML/NLP (Python, PyTorch, embeddings, RAG, eval) → ice, prompt-routing-classifier", "· data/backend (FastAPI, Postgres+pgvector, Docker) → ice, timetable-generator", "· algorithms/systems (OR-Tools CP-SAT, graphs, Linux) → timetable-generator, DS-Practice"],
-        sources: [`${HOME}/about/README.md`, `${HOME}/projects/ice/README.md`],
+        body: [
+          "no percentage bars — every tool points at proof:",
+          `· monitoring & operations: ${profile.stack.slice(0, 3).join(" · ")} → Zen Networks NOC shift, sysadmin project`,
+          `· cloud & infrastructure: ${profile.stack.slice(3, 7).join(" · ")} → GoInfra, automated infrastructure`,
+          `· automation & tooling: ${profile.stack.slice(7).join(" · ")} → homelab notes, workstation`,
+        ],
+        sources: [`${HOME}/about/README.md`, `${dirOf(projects[0])}/README.md`],
         actions: [],
         trace,
       };
     }
-    case "ml-list": {
-      const list = projects.filter((p) => ["ice", "nexus", "prompt-routing-classifier", "iis-mini", "micrograd-from-scratch"].includes(p.slug));
+    case "ml-list":
       return {
         intent, entity, smalltalk: false,
-        body: ["ML work, strongest first:", ...list.map((p) => `· ${p.slug} — ${p.blurb}`)],
-        sources: list.map((p) => `${dirOf(p)}/README.md`),
-        actions: [{ label: "open ICE", run: "open ice" }],
+        body: [
+          "there is no ML shelf in this portfolio — no model or paper is claimed.",
+          "the indexed work is systems-shaped: GoInfra, Ansible/Zabbix automation, and this workstation. ask about skills or learning notes instead.",
+        ],
+        sources: [`${HOME}/about/README.md`, `${HOME}/research/learning/README.md`],
+        actions: [{ label: "skills", run: "what skills are on record?" }, { label: "learning", run: "open learning" }],
         trace,
       };
-    }
     case "projects-list":
       return projectsListAnswer();
     case "why":
     case "project": {
       const p = entity ? getProject(entity) : null;
       if (!p) {
-        // entity resolved to a non-project shelf (research/oss/…) — answer the shelf, never recurse
-        if (entity === "research") return answer("show me the paper", ctx);
+        if (entity === "learning" || entity === "homelab") return answer("show me the notes", ctx);
         if (entity === "oss") return answer("open source", ctx);
         if (entity === "notable" || entity === "education" || entity === "experience") return answer("competitions", ctx);
         return projectsListAnswer();
@@ -587,7 +567,6 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
       };
     }
     default: {
-      // honest unknown: never invent. Offer near-miss entities when fuzzy finds any.
       const near: string[] = [];
       for (const t of tokens) {
         if (t.length < 4) continue;
@@ -600,16 +579,19 @@ export function answer(rawInput: string, ctx: AgentCtx): AgentAnswer {
       const hint = near.length ? ` did you mean ${near.slice(0, 3).join(", ")}?` : "";
       return {
         intent: "unknown", entity, smalltalk: false,
-        body: [pick(V.unknownLead) + hint, "I know: projects, the paper, upstream contributions, stack, resume, contact."],
+        body: [pick(V.unknownLead) + hint, "I know: projects, learning notes, work history, skills, resume, contact."],
         sources: [],
         actions: [
-          { label: "ICE", run: "open ice" },
-          { label: "research", run: "show me the paper" },
-          { label: "OSS", run: "what got merged upstream?" },
-          { label: "about", run: "who is Deepesh?" },
+          { label: "GoInfra", run: "open goinfra" },
+          { label: "learning", run: "show me the notes" },
+          { label: "about", run: "who is Ismail?" },
         ],
         trace,
       };
     }
   }
+}
+
+function pixelLabel(): string {
+  return "hardware, software and tools from the desk and the NOC shift";
 }

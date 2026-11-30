@@ -104,7 +104,7 @@ export function Orbit() {
     bestRef.current = score;
     setBest(score);
     try {
-      localStorage.setItem("deepnar-orbit-best", String(score));
+      localStorage.setItem("ismail-orbit-best", String(score));
     } catch { /* noop */ }
     if (leaderboardOn() && score > submittedScoreRef.current && Date.now() - lastSubmitRef.current > 15000) {
       lastSubmitRef.current = Date.now();
@@ -123,7 +123,7 @@ export function Orbit() {
 
   useEffect(() => {
     try {
-      const b = Number(localStorage.getItem("deepnar-orbit-best") ?? 0);
+      const b = Number(localStorage.getItem("ismail-orbit-best") ?? 0);
       bestRef.current = b;
       setBest(b);
     } catch {

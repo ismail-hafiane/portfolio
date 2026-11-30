@@ -45,9 +45,9 @@ const CONTRACTIONS: [RegExp, string][] = [
 /** common misspellings → canonical (kept small; fuzzy edit-distance covers the rest) */
 const TYPOS: Record<string, string> = {
   resmue: "resume", reume: "resume", resum: "resume", resumee: "resume",
-  timtable: "timetable", tiemtable: "timetable",
-  presenation: "presentation", presentaion: "presentation", presntation: "presentation",
-  classifer: "classifier", clasifier: "classifier",
+  goinfar: "goinfra", goinf: "goinfra", goinfra: "goinfra",
+  sysadmi: "sysadmin", sysadm: "sysadmin",
+  learnin: "learning", learing: "learning", lerning: "learning",
   reasearch: "research", reserach: "research", rearch: "research",
   scedule: "schedule", schedul: "schedule",
   contect: "contact", contct: "contact",
@@ -57,7 +57,7 @@ const TYPOS: Record<string, string> = {
   githb: "github", gihub: "github",
   linkdin: "linkedin", linkein: "linkedin",
   pythom: "python", pyton: "python",
-  memroy: "memory", memeroy: "memory",
+  homlab: "homelab", homlabb: "homelab",
   experince: "experience", expereince: "experience",
   competion: "competition", compettion: "competition",
   edcation: "education", educaton: "education",
@@ -92,12 +92,13 @@ const HOSTILE_PATTERNS = [
 
 export function normalize(rawInput: string): Norm {
   let t = rawInput.toLowerCase();
+  // expand contractions before punctuation stripping, otherwise “what's” becomes “what s”
+  for (const [re, to] of CONTRACTIONS) t = t.replace(re, to);
   // repeated punctuation (!!!, ???, ...) → single space
   t = t.replace(/[!?.,;:'"()\[\]{}]+/g, " ");
   // collapse 3+ repeated letters (heyyy → heyy) so stretch rules catch them
   t = t.replace(/([a-z])\1{2,}/g, "$1$1");
   for (const [re, to] of STRETCH) t = t.replace(re, to);
-  for (const [re, to] of CONTRACTIONS) t = t.replace(re, to);
   t = t.replace(/\s+/g, " ").trim();
   const words = new Set(t.split(" ").filter(Boolean));
   const fixed = [...words].map((w) => TYPOS[w] ?? w);
@@ -125,35 +126,35 @@ export interface VariantTable {
 
 export const V: VariantTable = {
   greeting: [
-    ["hey — what are you looking for?", "projects, research, resume, or the human behind them."],
-    ["yo. projects, research, resume, or something else?", "name it and I'll open or explain it."],
-    ["hey! poke around, or ask me about anything here.", "I know every project, the paper, and the OSS trail."],
-    ["hi. I can navigate the workstation or explain what's in it.", "try “open ICE” or “what has he researched?”"],
-    ["hello — looking for something specific?", "a project, the paper, contact lines, the tour…"],
+    ["hey — what are you looking for?", "projects, notes, resume, or the human behind them."],
+    ["yo. projects, notes, resume, or something else?", "name it and I'll open or explain it."],
+    ["hey! poke around, or ask me about anything here.", "I know every project, the learning notes, and the OSS shelf."],
+    ["hi. I can navigate the workstation or explain what's in it.", "try “open goinfra” or “what has he learned?”"],
+    ["hello — looking for something specific?", "a project, the learning log, contact lines, the tour…"],
     ["hey there. what do you want to inspect?", "I'm fastest with project names and “show me” phrasings."],
-    ["morning. where are we going?", "ICE is the usual first stop."],
+    ["morning. where are we going?", "GoInfra is the usual first stop."],
     ["welcome to the workstation.", "I'm the local guide — deterministic, no cloud, nothing leaves your tab."],
   ],
   farewell: [
     "later. the workstation stays exactly where you left it.",
     "bye — pry will hold the fort. badly.",
-    "see you. the eval logs will still be honest when you're back.",
+    "see you. the learning log will still be honest when you're back.",
   ],
   thanks: [
-    "anytime. the eval logs are honest, the pet is not — poke it and see.",
+    "anytime. the notes are honest, the pet is not — poke it and see.",
     "no problem. want the tour, or are you hunting something specific?",
     "sure thing.",
   ],
   whoami: [
-    ["I'm the local guide for this workstation — intent matching, aliases, fuzzy lookup, conversation context, over a structured index of Deepesh's work. No LLM, no server, nothing leaves your browser."],
-    ["tiny deterministic guide, at your service: I match what you type to projects, the paper, OSS work and files — then open things or explain them. Ask “how do you work?” for the internals."],
+    ["I'm the local guide for this workstation — intent matching, aliases, fuzzy lookup, conversation context, over a structured index of Ismail's verified portfolio. No LLM, no server, nothing leaves your browser."],
+    ["tiny deterministic guide, at your service: I match what you type to projects, learning notes and files — then open things or explain them. Ask “how do you work?” for the internals."],
   ],
   hostile: [
     ["noted. need help finding something?", ""],
     ["alright. what are you actually looking for?", ""],
     ["fair enough. projects, research, resume?", ""],
     ["okay. I'm still here if you need something.", ""],
-    ["heard. pointing you at the good stuff anyway — ICE is the main story.", ""],
+    ["heard. pointing you at the good stuff anyway — GoInfra is the main story.", ""],
   ],
   hostileHi: [
     ["theek hai bhai. ab bata, kya dhoondh raha hai?", ""],
@@ -161,9 +162,9 @@ export const V: VariantTable = {
     ["fair. ab bol, kya chahiye?", ""],
   ],
   unknownLead: [
-    "I'm not sure what you mean by that. I can help with projects, research, open source, Deepesh's background, or navigating the workstation.",
-    "I don't have an answer for that one. Try asking about a project, publication, skill, experience, or something you can see in the workstation.",
+    "I'm not sure what you mean by that. I can help with projects, learning notes, work history, skills, or navigating the workstation.",
+    "I don't have an answer for that one. Try asking about a project, a skill, a role, or something you can see in the workstation.",
     "I couldn't map that to anything I know here. If you meant a project or file, give me part of its name.",
-    "that's outside my index — and I won't invent an answer. I know projects, the paper, upstream work, background, and navigation.",
+    "that's outside my index — and I won't invent an answer. I know projects, learning notes, background, and navigation.",
   ],
 };

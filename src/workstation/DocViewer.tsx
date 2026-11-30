@@ -9,7 +9,7 @@ import { sound } from "@/audio/engine";
      browser toolbar hidden (#toolbar=0); our own thin toolbar owns
      zoom / fit / download / open-original. Page nav via #page=.
    - image: proper zoom + fit surface (no pretending images are PDFs).
-   - external artifacts: deliberate "open ↗" (arXiv paper, etc.).
+   - external artifacts: deliberate "open ↗" links only.
    Used by: evidence PDFs + images, research manuscript + deck. */
 
 export function DocViewer({ src, title, kind, pages = 1, caption, downloadName }: {

@@ -31,12 +31,12 @@ What navigation-itself-memorable means for a Linux workstation (not a car).
 
 ## 7. Codex / Claude Code terminal UIs
 - Principle: agent activity as staged checklist (◇ working → ◆ done), fast, dismissible.
-- Principle: context chips (`ctx ~/projects/ice`) make narrow retrieval feel smart.
+- Principle: context chips (`ctx ~/projects/goinfra`) make narrow retrieval feel smart.
 
 ## 8. Linux greeters (GDM/SDDP minimal themes)
 - Principle: clock + name + one button; no fake password field. Session label ("read-only") sets fiction honestly.
 
-## 9. Hyprland rice showcases
+## 9. Desktop environment showcases
 - Principle: motion is orientation (scale 0.92→1, 20–40px slides, 180–280ms), never decoration.
 - Principle: active border is the only glow; wallpaper is calm procedural space.
 

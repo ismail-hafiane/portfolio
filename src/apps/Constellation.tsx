@@ -32,99 +32,62 @@ const X0 = 2024.2, XSCALE = 96;
 const xFor = (year: number) => (year - X0) * XSCALE;
 
 const P = (slug: string) => `${HOME}/projects/${slug}/README.md`;
+const ABOUT = `${HOME}/about/notable.md`;
 const NODES: GNode[] = [
-  // personal flagships — left-to-right also reads as the growth story
-  { id: "ice", label: "ice", detail: "local-first memory layer · sole author", cluster: "personal", domain: "ml", year: 2026.54, size: "flagship", open: P("ice") },
-  { id: "forge", label: "presentation-forge", detail: "topic in, researched .pptx out", cluster: "personal", domain: "web", year: 2026.61, size: "flagship", open: P("presentation-forge") },
-  { id: "timetable", label: "timetable", detail: "constraint-driven college scheduling", cluster: "personal", domain: "backend", year: 2026.21, size: "flagship", open: P("timetable-generator") },
-  { id: "workstation", label: "workstation", detail: "this portfolio — a browsable Linux workstation", cluster: "personal", domain: "systems", year: 2026.72, size: "flagship", open: P("deepnar-workstation") },
-  { id: "router", label: "prompt-router", detail: "topic+intent router · became ICE pre-flight", cluster: "personal", domain: "ml", year: 2026.20, size: "normal", open: P("prompt-routing-classifier") },
-  // systems
-  { id: "orien", label: "orien-config", detail: "chezmoi CachyOS/Hyprland workstation config", cluster: "systems", domain: "systems", year: 2025.65, size: "normal", open: `${HOME}/projects/systems/orien-config/README.md` },
-  // collaborations
-  { id: "civic", label: "civicresolve", detail: "civic reporting · AI observation engine lane", cluster: "collab", domain: "web", year: 2026.61, size: "normal", open: `${HOME}/projects/collaborations/civicresolve/README.md` },
-  { id: "nexus", label: "nexus", detail: "fraud safety · my lane: full ML expansion, merged", cluster: "collab", domain: "ml", year: 2026.72, size: "normal", open: `${HOME}/projects/collaborations/nexus/README.md` },
-  { id: "rapidrail", label: "rapidrail", detail: "suburban ticketing · my lane: wallet + Razorpay test", cluster: "collab", domain: "backend", year: 2026.02, size: "normal", open: `${HOME}/projects/collaborations/rapidrail/README.md` },
-  { id: "iis", label: "iis-mini", detail: "Person-1 lane: classical fraud baselines", cluster: "collab", domain: "ml", year: 2026.72, size: "minor", open: `${HOME}/projects/collaborations/iis-mini/README.md` },
-  // research
-  { id: "lsrep", label: "lsrep", detail: "longitudinal eval protocol for memory", cluster: "research", domain: "ml", year: 2026.72, size: "normal", open: `${HOME}/research/lsrep-ice/README.md` },
-  // oss — thematic overlap, never random
-  { id: "semantic", label: "semantic-router#3288", detail: "merged · Envoy log default, routing overlap", cluster: "oss", domain: "oss", year: 2026.6, size: "normal", open: `${HOME}/oss/merged/semantic-router-3288.md` },
-  { id: "modeldock", label: "modeldock#221", detail: "merged #221 + #222 · local model serving", cluster: "oss", domain: "oss", year: 2026.6, size: "normal", open: `${HOME}/oss/merged/modeldock-221.md` },
-  { id: "mne", label: "mne#14283", detail: "merged · sklearn-compat fix in EEG tooling", cluster: "oss", domain: "oss", year: 2026.6, size: "normal", open: `${HOME}/oss/merged/mne-python-14283.md` },
-  { id: "mne2", label: "mne#14287", detail: "merged · bad-channel warning for bridged EEG interpolation", cluster: "oss", domain: "oss", year: 2026.77, size: "normal", open: `${HOME}/oss/merged/mne-python-14287.md` },
-  { id: "graphiti", label: "graphiti#1772", detail: "open PR · temporal-graph memory ideas", cluster: "oss", domain: "oss", year: 2026.7, size: "minor", open: `${HOME}/oss/open/graphiti-1772.md` },
-  { id: "openverif", label: "openverifiable#135", detail: "open PR · tokenizer hash artifacts", cluster: "oss", domain: "oss", year: 2026.7, size: "minor", open: `${HOME}/oss/open/openverifiablellm-135.md` },
-  { id: "archi", label: "archi#653", detail: "open PR · model context-window metadata", cluster: "oss", domain: "oss", year: 2026.7, size: "minor", open: `${HOME}/oss/open/archi-653.md` },
-  // practice — progression, not products
-  { id: "micrograd", label: "micrograd", detail: "autodiff from first principles", cluster: "practice", domain: "ml", year: 2026.09, size: "minor", open: `${HOME}/projects/practice/ml/micrograd-from-scratch/README.md` },
-  { id: "grad", label: "grad-desc", detail: "gradient descent, one notebook", cluster: "practice", domain: "ml", year: 2026.08, size: "minor", open: `${HOME}/projects/practice/ml/gradient-descent-from-scratch/README.md` },
-  { id: "wine", label: "wine-quality", detail: "red-wine regression on physicochemistry", cluster: "practice", domain: "ml", year: 2026.08, size: "minor", open: `${HOME}/projects/practice/ml/wine-quality-regression/README.md` },
-  { id: "titanic", label: "titanic", detail: "tabular sklearn pipeline", cluster: "practice", domain: "ml", year: 2026.08, size: "minor", open: `${HOME}/projects/practice/ml/titanic-ml-pipeline/README.md` },
-  { id: "ppo", label: "ppo-clip", detail: "classroom PPO on Pendulum-v1", cluster: "practice", domain: "ml", year: 2026.69, size: "minor", open: `${HOME}/projects/practice/ml/ppo-clip-demo/README.md` },
-  { id: "dsp", label: "ds-practice", detail: "algorithms + OS + networks coursework", cluster: "practice", domain: "backend", year: 2025.56, size: "minor", open: `${HOME}/projects/practice/software/ds-practice/README.md` },
-  { id: "quiz", label: "quiz-game", detail: "early Python + MySQL quiz", cluster: "practice", domain: "ml", year: 2025.46, size: "minor", open: `${HOME}/projects/practice/software/quiz-game/README.md` },
-  { id: "pylab", label: "python-practice-lab", detail: "learning archive → standalone ML repos", cluster: "practice", domain: "ml", year: 2025.4, size: "minor", open: `${HOME}/projects/practice/software/python-practice-lab/README.md` },
-  { id: "hostel", label: "hostel-alloc", detail: "Servlets/JDBC booking before Spring", cluster: "practice", domain: "backend", year: 2026.09, size: "minor", open: `${HOME}/projects/practice/software/hostel-room-allocation-system/README.md` },
-  { id: "movietix", label: "movie-tickets", detail: "Spring Boot booking + wallet + QR", cluster: "practice", domain: "backend", year: 2025.9, size: "minor", open: `${HOME}/projects/practice/software/movie-ticket-booking/README.md` },
-  { id: "ecommerce", label: "ecommerce", detail: "static storefront, no framework", cluster: "practice", domain: "web", year: 2025.82, size: "minor", open: `${HOME}/projects/practice/software/ecommerce-client/README.md` },
-  { id: "cricbuzz", label: "cricbuzz", detail: "cricket sim · Java + standalone UI", cluster: "practice", domain: "backend", year: 2024.5, size: "minor", open: `${HOME}/projects/practice/software/cricbuzz-app/README.md` },
-  { id: "webvm", label: "ubuntu-vm", detail: "early Apache deploy on a VM", cluster: "practice", domain: "systems", year: 2024.5, size: "minor", open: `${HOME}/projects/practice/early/website-on-ubuntu-vm/README.md` },
-  { id: "placement", label: "placement-check", detail: "early C++ course assignment", cluster: "practice", domain: "backend", year: 2024.3, size: "minor", open: `${HOME}/projects/practice/early/placement-eligibility-checker/README.md` },
-  { id: "pricing", label: "pricing-panel", detail: "early CSS code-along", cluster: "practice", domain: "web", year: 2023.5, size: "minor", open: `${HOME}/projects/practice/early/pricing-tier-panel/README.md` },
-  // history-only ghosts — small, muted, open their real successor
-  { id: "fgd", label: "first-github-demo", detail: "history · first git steps", cluster: "ghost", domain: "web", year: 2022.5, size: "minor", open: `${HOME}/projects/practice/early/pricing-tier-panel/README.md` },
-  { id: "lwd", label: "learning-web-dev", detail: "history · structured web learning", cluster: "ghost", domain: "web", year: 2023.0, size: "minor", open: `${HOME}/projects/practice/early/pricing-tier-panel/README.md` },
-  { id: "logindemo", label: "LoginDemo", detail: "history · Java web/auth begins", cluster: "ghost", domain: "backend", year: 2024.0, size: "minor", open: `${HOME}/projects/practice/software/hostel-room-allocation-system/README.md` },
-  { id: "loginjdbc", label: "LoginDemoJDBC", detail: "history · persistence/JDBC step", cluster: "ghost", domain: "backend", year: 2024.1, size: "minor", open: `${HOME}/projects/practice/software/hostel-room-allocation-system/README.md` },
-  { id: "capdocs", label: "cap-docs", detail: "history · spec repo that planned a timetable module", cluster: "ghost", domain: "backend", year: 2025.3, size: "minor", open: P("timetable-generator") },
-  { id: "rust", label: "rust-lab", detail: "history · first Rust steps", cluster: "ghost", domain: "systems", year: 2025.2, size: "minor", open: `dir:${HOME}/projects/practice/software` },
-  { id: "pybackend", label: "python-backend", detail: "history · FastAPI tutorial-pattern API", cluster: "ghost", domain: "backend", year: 2025.4, size: "minor", open: `dir:${HOME}/projects/practice/software` },
+  // verified projects — oldest role/education first, newest work on the right
+  { id: "ofppt", label: "OFPPT Settat", detail: "Bac+2 · Digital Infrastructure, Systems & Networks", cluster: "systems", domain: "backend", year: 2024.0, size: "minor", open: ABOUT },
+  { id: "elavi", label: "ELAVI", detail: "IT Technician internship · N1 user support", cluster: "systems", domain: "backend", year: 2025.52, size: "minor", open: ABOUT },
+  { id: "estem", label: "ESTEM", detail: "Licence · Computer Systems & Networks Engineering", cluster: "systems", domain: "backend", year: 2025.62, size: "minor", open: ABOUT },
+  { id: "noc", label: "NOC Analyst N1", detail: "24/7 monitoring and incident management at Zen Networks Inc.", cluster: "systems", domain: "systems", year: 2025.85, size: "normal", open: ABOUT },
+  { id: "homelab", label: "homelab", detail: "RHCSA and Docker practice on personal VMs", cluster: "research", domain: "systems", year: 2025.72, size: "minor", open: `${HOME}/research/homelab/README.md` },
+  { id: "learning", label: "learning log", detail: "RHCSA · DevOps fundamentals · honest notes, no paper", cluster: "research", domain: "backend", year: 2026.18, size: "normal", open: `${HOME}/research/learning/README.md` },
+  { id: "sysadmin", label: "sysadmin-infra-project", detail: "Ansible + Docker + Zabbix on Azure, one command", cluster: "personal", domain: "systems", year: 2026.45, size: "flagship", open: P("sysadmin-infra-project") },
+  { id: "goinfra", label: "goinfra", detail: "Go/PostgreSQL/Nginx stack on three VMware VMs", cluster: "personal", domain: "systems", year: 2026.48, size: "flagship", open: P("goinfra") },
+  { id: "github", label: "github", detail: "public repositories at github.com/ismail-hafiane", cluster: "oss", domain: "oss", year: 2026.8, size: "normal", open: `${HOME}/oss/repositories.md` },
+  { id: "workstation", label: "workstation", detail: "this portfolio — explorer, terminal, agent and one VFS", cluster: "personal", domain: "systems", year: 2026.9, size: "flagship", open: P("ismail-workstation") },
+  { id: "contact", label: "contact", detail: "open to NOC / SysAdmin / Cloud Support", cluster: "oss", domain: "web", year: 2026.92, size: "minor", open: `${HOME}/about/README.md` },
+  // real supporting artifacts — every node opens a file that exists in the VFS
+  { id: "goinfra-arch", label: "goinfra architecture", detail: "Nginx → Go app1/app2 → PostgreSQL, monitored", cluster: "personal", domain: "backend", year: 2026.5, size: "minor", open: `${HOME}/projects/goinfra/details/architecture.md` },
+  { id: "sysadmin-arch", label: "deployment layout", detail: "Ansible playbook → Docker services → Zabbix", cluster: "personal", domain: "backend", year: 2026.47, size: "minor", open: `${HOME}/projects/sysadmin-infra-project/details/architecture.md` },
+  { id: "ws-arch", label: "workstation architecture", detail: "one VFS behind explorer, terminal, agent and graph", cluster: "personal", domain: "backend", year: 2026.91, size: "minor", open: `${HOME}/projects/ismail-workstation/details/architecture.md` },
+  { id: "eval-log", label: "learning log", detail: "dated RHCSA/homelab direction — no benchmark claims", cluster: "research", domain: "backend", year: 2026.3, size: "minor", open: `${HOME}/research/learning/details/evaluation.log` },
+  { id: "skills", label: "skills", detail: "Linux, Zabbix, Docker, AWS/OCI basics, monitoring", cluster: "systems", domain: "backend", year: 2026.2, size: "minor", open: `${HOME}/about/README.md` },
+  { id: "education", label: "education", detail: "OFPPT Bac+2 and ESTEM Licence, dated", cluster: "systems", domain: "backend", year: 2025.6, size: "minor", open: ABOUT },
+  { id: "experience", label: "roles", detail: "ELAVI internship → Zen Networks NOC N1", cluster: "systems", domain: "backend", year: 2025.7, size: "minor", open: ABOUT },
+  { id: "resume", label: "CV", detail: "one-page CV from the original portfolio", cluster: "personal", domain: "web", year: 2026.88, size: "minor", open: `${HOME}/about/resume.pdf` },
+  { id: "email", label: "email", detail: "ismail.hafiane.it@gmail.com", cluster: "oss", domain: "web", year: 2026.93, size: "minor", open: `${HOME}/contact.json` },
+  { id: "linkedin", label: "linkedin", detail: "linkedin.com/in/ismailhafiane7", cluster: "oss", domain: "web", year: 2026.94, size: "minor", open: `${HOME}/contact.json` },
 ];
 
 const LINKS: GLink[] = [
-  // early web / frontend progression
-  { source: "fgd", target: "lwd", why: "first git/web work → structured learning" },
-  { source: "lwd", target: "pricing", why: "HTML → responsive CSS component" },
-  { source: "pricing", target: "ecommerce", why: "component layout → multi-page client app" },
-  { source: "ecommerce", target: "civic", why: "client state → full-stack product workflow" },
-  { source: "civic", target: "forge", why: "app/system experience → standalone product design" },
-  { source: "forge", target: "workstation", why: "interactive frontend/tooling → workstation UX" },
-  // linux / environment progression
-  { source: "webvm", target: "orien", why: "early Linux service → managed environment" },
-  { source: "orien", target: "workstation", why: "environment / aesthetic identity" },
-  // java / backend progression
-  { source: "logindemo", target: "loginjdbc", why: "auth shape → persistence/JDBC" },
-  { source: "loginjdbc", target: "hostel", why: "JDBC web app → larger MVC booking" },
-  { source: "hostel", target: "rapidrail", why: "Servlets/JDBC → Spring Boot/JPA" },
-  { source: "rapidrail", target: "movietix", why: "shared booking/wallet/QR patterns" },
-  { source: "dsp", target: "timetable", why: "algorithms → solver-backed scheduling" },
-  { source: "capdocs", target: "timetable", why: "planned subsystem → real project" },
-  { source: "movietix", target: "timetable", why: "CRUD service → constraint-heavy service" },
-  // python / ML progression
-  { source: "quiz", target: "pylab", why: "scripts → learning archive" },
-  { source: "pylab", target: "grad", why: "archive → explicit optimization" },
-  { source: "grad", target: "micrograd", why: "manual optimization → autodiff" },
-  { source: "micrograd", target: "router", why: "fundamentals → applied semantic ML" },
-  { source: "router", target: "ice", why: "cheap pre-routing → ICE pre-flight" },
-  { source: "pylab", target: "wine", why: "archive → tabular regression" },
-  { source: "wine", target: "titanic", why: "regression → classification pipeline" },
-  { source: "titanic", target: "iis", why: "sklearn workflows → imbalanced-tabular eval" },
-  { source: "iis", target: "nexus", why: "fraud eval experience → fraud system" },
-  { source: "micrograd", target: "ppo", why: "neural branch → RL" },
-  // research edge — the strongest directed edge on the graph
-  { source: "ice", target: "lsrep", why: "needed a way to evaluate evolving memory" },
-  // oss theme overlaps (not derivation claims)
-  { source: "router", target: "semantic", why: "routing overlap" },
-  { source: "mne", target: "mne2", why: "same repo · EEG interpolation tooling" },
-  { source: "ice", target: "graphiti", why: "temporal-graph memory" },
-  { source: "ice", target: "modeldock", why: "local inference serving" },
-  { source: "forge", target: "modeldock", why: "local model tooling" },
-  { source: "ice", target: "openverif", why: "tokenizer/eval-adjacent" },
-  { source: "ice", target: "archi", why: "model metadata" },
-  // collaboration + meta influences
-  { source: "civic", target: "nexus", why: "team web system → team AI/fraud system" },
-  { source: "ice", target: "workstation", why: "research/assistant identity" },
+  { source: "ofppt", target: "estem", why: "Bac+2 → Licence in systems and networks" },
+  { source: "ofppt", target: "elavi", why: "network fundamentals → first IT support role" },
+  { source: "elavi", target: "noc", why: "N1 user support → NOC analyst" },
+  { source: "estem", target: "noc", why: "study → production monitoring" },
+  { source: "noc", target: "sysadmin", why: "shift work with Zabbix → automated Zabbix deployment" },
+  { source: "noc", target: "goinfra", why: "cloud consoles and incident practice → production-shaped stack" },
+  { source: "homelab", target: "learning", why: "lab practice → written notes" },
+  { source: "learning", target: "sysadmin", why: "RHCSA/Linux practice → Ansible and monitoring" },
+  { source: "learning", target: "goinfra", why: "Linux, Docker and networking practice → web infrastructure" },
+  { source: "sysadmin", target: "goinfra", why: "both are systems projects, different layers" },
+  { source: "goinfra", target: "workstation", why: "indexed in the same virtual filesystem" },
+  { source: "sysadmin", target: "workstation", why: "project evidence readable from this desktop" },
+  { source: "github", target: "goinfra", why: "public repository" },
+  { source: "github", target: "sysadmin", why: "public repository" },
+  { source: "github", target: "workstation", why: "public repository" },
+  { source: "workstation", target: "contact", why: "the workstation ends at a real contact line" },
+  { source: "goinfra", target: "goinfra-arch", why: "project README → its deployment diagram" },
+  { source: "sysadmin", target: "sysadmin-arch", why: "project README → its playbook layout" },
+  { source: "workstation", target: "ws-arch", why: "this graph is one view of the shared VFS" },
+  { source: "learning", target: "eval-log", why: "notes → dated direction, no scores" },
+  { source: "ofppt", target: "education", why: "both education entries share one record" },
+  { source: "estem", target: "education", why: "Licence in the same dated record" },
+  { source: "elavi", target: "experience", why: "internship in the dated roles record" },
+  { source: "noc", target: "experience", why: "current role in the dated record" },
+  { source: "noc", target: "skills", why: "shift work maps to the documented skill set" },
+  { source: "resume", target: "experience", why: "CV summarises the dated roles" },
+  { source: "contact", target: "email", why: "primary contact line" },
+  { source: "contact", target: "linkedin", why: "professional profile link" },
 ];
 
 export function Constellation() {
@@ -221,6 +184,17 @@ export function Constellation() {
       // no forceCenter: it exiles light chains to balance heavy clusters.
       // anchors + median-fit frame the graph; the centroid needs no policing.
       .alphaDecay(0.02);
+    // Per-mount seeded jitter: d3's module-level RNG advances on every
+    // simulation (workspace switches included), which otherwise changes the
+    // canonical layout between a remount and a fresh reload.
+    let seed = 0x5eed1234;
+    sim.randomSource(() => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    });
+    // Stop d3's automatic timer: only the explicit tick(300) below may move
+    // nodes before paint, otherwise reload timing changes the canonical layout.
+    sim.stop();
     simRef.current = sim;
     bornRef.current = 0;
 
@@ -868,12 +842,9 @@ export function Constellation() {
   const selLinks = cardId ? LINKS.filter((l) => l.source === cardId || l.target === cardId) : [];
   const legend: { c: string; label: string }[] = [
     { c: "var(--accent)", label: "personal" },
-    { c: "#8b7fd4", label: "team" },
     { c: "#57c7d4", label: "research" },
     { c: "#7fd08a", label: "oss" },
-    { c: "#8b90a7", label: "practice" },
     { c: "#c9982f", label: "systems" },
-    { c: "#5b6072", label: "history" },
   ];
   return (
     <div className="h-full flex flex-col min-h-0" aria-label="signal knowledge graph">
